@@ -39,7 +39,7 @@
   window.KCQAttempt = { parseAttemptQuestions };
 
   const attemptId = new URLSearchParams(location.search).get('attempt') || 'unknown';
-  const storeKey = `kcqAttempt:${attemptId}`;
+  const storeKey = `kcqTrustAttempt:${attemptId}`;
   const moduleName = textOf(document.querySelector('.page-header-headings h1, #page-header h1, h1')) || document.title.split(':')[0].trim();
   const signature = (q) => `${q.text}|${q.options.map((o) => `${o.letter}${o.text}`).join('|')}`;
 
@@ -94,7 +94,7 @@
       if (entry.pending) { value.textContent = '...'; }
       else if (entry.needsChecking) {
         value.className = 'needs';
-        value.textContent = 'Needs checking';
+        value.textContent = entry.source === 'disputed' ? 'Disputed' : 'Unknown · Needs checking';
         const reason = String(entry.reason || '').replace(/^Set the AI endpoint, key and model in the extension options\.?$/i,
           'add an AI endpoint, key and model in Options');
         detail.textContent = reason ? ` ${reason}` : '';
@@ -102,12 +102,11 @@
         value.className = 'letter';
         value.textContent = entry.letter;
         const eliminated = (entry.eliminated || []).map((option) => option.letter).join(', ');
-        const via = entry.source === 'saved' ? ' (KCQ Cloud)'
-          : entry.source === 'elimination' ? ' (only one left)'
-            : entry.source === 'guide-match' ? (entry.weak ? ' (best guide match)' : ' (guide match)')
-              : entry.source === 'cache' ? ' (AI, cached)'
-                : entry.source === 'ai' ? (entry.confidence === 'medium' ? ' (AI, likely)' : ' (AI)')
-                  : entry.source === 'guess' || entry.confidence === 'medium' ? ' (likely)' : '';
+        const via = {
+          saved: ' (Verified)', elimination: ' (Inferred)', guess: ' (Inferred)',
+          'guide-match': entry.weak ? ' (Unknown · weak guide match)' : ' (Guide supported)',
+          ai: ' (AI suggested)', cache: ' (AI suggested · cached)',
+        }[entry.source] || (entry.confidence === 'medium' ? ' (Inferred)' : ' (Unknown)');
         const not = eliminated ? `; not ${eliminated}` : '';
         detail.textContent = ` ${entry.optionText.slice(0, 60)}${via}${not}`;
       }
@@ -149,7 +148,7 @@
     }, (response) => {
       pending.delete(question.number);
       if (!response || response.needsChecking) {
-        state[question.number] = { sig, needsChecking: true, reason: response?.reason || chrome.runtime.lastError?.message || 'No response.', citations: response?.citations || [], evidence: response?.evidence, libraryError: response?.libraryError };
+        state[question.number] = { sig, needsChecking: true, source: response?.source, reason: response?.reason || chrome.runtime.lastError?.message || 'No response.', citations: response?.citations || [], evidence: response?.evidence, libraryError: response?.libraryError };
       } else {
         const option = question.options.find((o) => o.letter === response.letter);
         state[question.number] = {

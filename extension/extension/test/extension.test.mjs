@@ -155,4 +155,18 @@ await test('content script parses questions, picks and scores, and sends them', 
   assert.ok(hosts.length >= 1);
 });
 
+await test('inference, verification and conflicting reviews retain distinct evidence', async () => {
+  const question = 'Which one is right here?';
+  const row = async () => (await KCQ.loadAll()).find(r => r.question === question);
+  assert.equal((await row()).trust, 'Inferred');
+  assert.equal(db.questions.find(r => r.question === question).status, 'unreviewed');
+  for (const [answer, trust] of [['a, c, e', 'Verified'], ['c, d, e', 'Disputed']]) {
+    await KCQ.saveQuestions('Intro Business', [{ question, options, picked: [answer], score: 'correct' }]);
+    assert.equal((await row()).trust, trust);
+  }
+  assert.equal((await row()).confirmed.length, 2);
+  assert.equal((await row()).answer, '');
+  assert.equal(KCQ.suggest(await row()), null);
+});
+
 console.log(`\n${passed} tests passed`);

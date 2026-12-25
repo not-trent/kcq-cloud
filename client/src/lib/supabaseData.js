@@ -38,14 +38,21 @@ function mapQuestionRow(row, signedUrlMap) {
 
 // Text questions saved by the Moodle extension keep wrong picks as JSON in ocr_text.
 function mapSavedQuestion(row) {
-  let wrong = [];
-  try { wrong = JSON.parse(row.ocr_text || '{}').wrong || []; } catch { wrong = []; }
+  let data;
+  try { data = JSON.parse(row.ocr_text || '{}'); } catch { data = {}; }
+  const strings = (values) => Array.isArray(values) ? values.filter((v) => typeof v === 'string') : [];
+  const wrong = strings(data?.wrong);
+  const confirmed = strings(data?.confirmed);
+  const norm = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const disputed = confirmed.length > 1 || confirmed.some((a) => wrong.some((w) => norm(w) === norm(a)));
+  const trust = disputed ? 'Disputed' : confirmed.length && confirmed[0] === row.answer ? 'Verified'
+    : data?.inferred && row.answer ? 'Inferred' : 'Unknown';
   return {
     id: row.id,
     question: row.question,
     answer: row.answer,
     options: row.options || [],
-    wrong,
+    wrong, confirmed, trust,
     createdAt: row.created_at,
   };
 }
@@ -53,7 +60,7 @@ function mapSavedQuestion(row) {
 export async function fetchModulesWithEntries() {
   const { data: moduleRows, error: modulesError } = await supabase
     .from('modules')
-    .select('id, name, slug, created_at')
+    .select('*')
     .order('created_at', { ascending: true });
   if (modulesError) throw modulesError;
 
@@ -76,6 +83,8 @@ export async function fetchModulesWithEntries() {
   return moduleRows.map((moduleRow) => ({
     id: moduleRow.id,
     name: moduleRow.name,
+    qualification: moduleRow.qualification || 'Unclassified',
+    year: moduleRow.academic_year || '',
     slug: moduleRow.slug,
     createdAt: moduleRow.created_at,
     entries: questionRows
@@ -87,71 +96,18 @@ export async function fetchModulesWithEntries() {
   }));
 }
 
-export async function createModule(name) {
+export async function createModule(name, qualification = 'Unclassified', year = '') {
   const trimmed = name.trim();
-  const { data: existing, error: findError } = await supabase
-    .from('modules')
-    .select('id')
-    .ilike('name', trimmed)
-    .maybeSingle();
-  if (findError) throw findError;
-  if (existing) {
-    throw new Error('A module with that name already exists.');
-  }
-
+  const fields = { name: trimmed, slug: slugify(trimmed) };
+  if (qualification !== 'Unclassified' || year) Object.assign(fields, { qualification, academic_year: year });
   const { data, error } = await supabase
     .from('modules')
-    .insert({ name: trimmed, slug: slugify(trimmed) })
+    .insert(fields)
     .select()
     .single();
+  if (error?.code === '23505') throw new Error('A module with that name already exists.');
   if (error) throw error;
   return data;
-}
-
-// Only the display name changes on rename — storage paths keep the original slug so existing images stay valid.
-export async function renameModule(moduleId, name) {
-  const trimmed = name.trim();
-  const { data, error } = await supabase
-    .from('modules')
-    .update({ name: trimmed })
-    .eq('id', moduleId)
-    .select()
-    .single();
-  if (error) throw error;
-  return data;
-}
-
-export async function deleteModule(moduleId) {
-  const { data: rows, error: findError } = await supabase
-    .from('questions')
-    .select('image_path')
-    .eq('module_id', moduleId);
-  if (findError) throw findError;
-
-  const paths = (rows || []).map((row) => row.image_path).filter(Boolean);
-  if (paths.length) {
-    await supabase.storage.from('screenshots').remove(paths);
-  }
-
-  const { error } = await supabase.from('modules').delete().eq('id', moduleId);
-  if (error) throw error;
-}
-
-export async function deleteAllModules() {
-  const { data: rows, error: findError } = await supabase.from('questions').select('image_path');
-  if (findError) throw findError;
-
-  const paths = (rows || []).map((row) => row.image_path).filter(Boolean);
-  const batchSize = 1000;
-  for (let from = 0; from < paths.length; from += batchSize) {
-    const { error } = await supabase.storage.from('screenshots').remove(paths.slice(from, from + batchSize));
-    if (error) throw error;
-  }
-
-  const { error: questionsError } = await supabase.from('questions').delete().not('id', 'is', null);
-  if (questionsError) throw questionsError;
-  const { error: modulesError } = await supabase.from('modules').delete().not('id', 'is', null);
-  if (modulesError) throw modulesError;
 }
 
 export async function findDuplicateQuestion(moduleId, imageHash) {
@@ -209,13 +165,4 @@ export async function uploadModulePhoto({ moduleId, slug, file }) {
     await supabase.storage.from('screenshots').remove([objectPath]);
     throw insertError;
   }
-}
-
-export async function deleteQuestionEntry(entryId, imagePath) {
-  if (imagePath) {
-    const { error: storageError } = await supabase.storage.from('screenshots').remove([imagePath]);
-    if (storageError) throw storageError;
-  }
-  const { error } = await supabase.from('questions').delete().eq('id', entryId);
-  if (error) throw error;
 }

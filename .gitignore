@@ -1,5 +1,9 @@
 node_modules
 dist
+dist-owner
+client/dist-packages/
+client/src/OwnerOverview.jsx
+client/dist-owner/
 .env
 .env.local
 client/.env

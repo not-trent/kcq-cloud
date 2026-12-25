@@ -283,14 +283,14 @@ await test('incomplete questions and saved answers skip the model; diagrams use 
 
   const { answerer: withSavedDiagram } = makeAnswerer({
     callModel: counting,
-    getBank: async () => [{ question: diagramQuestion.text, answer: 'up' }],
+    getBank: async () => [{ question: diagramQuestion.text, trust: 'Verified', answer: 'up' }],
   });
   const fromBank = await withSavedDiagram.answer({ moduleName: 'x', question: diagramQuestion });
   assert.equal(`${fromBank.letter}|${fromBank.source}`, 'A|saved');
 
   const { answerer } = makeAnswerer({
     callModel: counting,
-    getBank: async () => [{ question: question.text, answer: 'ii and iv only' }],
+    getBank: async () => [{ question: question.text, trust: 'Verified', answer: 'ii and iv only' }],
   });
   assert.equal((await answerer.answer({ moduleName: 'x', question: { text: 'Hi', options: [question.options[0]] } })).needsChecking, true);
   const saved = await answerer.answer({ moduleName: 'x', question });
@@ -298,6 +298,18 @@ await test('incomplete questions and saved answers skip the model; diagrams use 
   const unsavedDiagram = await answerer.answer({ moduleName: 'x', question: diagramQuestion });
   assert.equal(`${unsavedDiagram.letter}|${unsavedDiagram.source}`, 'A|ai');
   assert.equal(modelCalls, 1);
+});
+
+await test('disputes block automatic verdicts and inferred answers never become verified', async () => {
+  for (const [trust, expected] of [['Disputed', 'disputed'], ['Inferred', 'elimination'], ['Unknown', 'ai']]) {
+    const { answerer } = makeAnswerer({
+      callModel: async () => 'A|high',
+      getBank: async () => [{ question: question.text, answer: 'ii and iv only', trust }],
+    });
+    const result = await answerer.answer({ moduleName: 'x', question });
+    assert.equal(result.source, expected);
+    if (trust === 'Disputed') assert.equal(result.needsChecking, true);
+  }
 });
 
 await test('known wrong picks eliminate to one answer or the most likely remaining option', async () => {
@@ -366,7 +378,7 @@ await test('panel lists Question N: LETTER per question, updates on navigation, 
   const secondLines = panelText(second.w);
   assert.equal(secondLines.length, 3);
   assert.match(secondLines[0], /^Question 1: D/);
-  assert.match(secondLines[2], /^Question 5: A.*\(likely\)/);
+  assert.match(secondLines[2], /^Question 5: A.*\(Inferred\)/);
 });
 
 await test('panel shows a likely answer and which options were already wrong', async () => {
@@ -382,7 +394,7 @@ await test('panel shows a likely answer and which options were already wrong', a
   intersect(observers[0], w.document.querySelector('.que'));
   await tick();
   assert.match(panelText(w)[0], /^Question 1: D/);
-  assert.match(panelText(w)[0], /likely/);
+  assert.match(panelText(w)[0], /Inferred/);
   assert.match(panelText(w)[0], /not A, B/);
 });
 
@@ -442,7 +454,7 @@ await test('an AI answer says so in the panel, not just a bare letter', async ()
   intersect(observers[0], w.document.querySelector('.que'));
   await tick();
   assert.match(panelText(w)[0], /^Question 1: D/);
-  assert.match(panelText(w)[0], /\(AI\)$/);
+  assert.match(panelText(w)[0], /\(AI suggested\)$/);
 });
 
 await test('insufficient evidence shows Needs checking', async () => {
@@ -450,7 +462,7 @@ await test('insufficient evidence shows Needs checking', async () => {
   await tick();
   intersect(observers[0], w.document.querySelector('.que'));
   await tick();
-  assert.match(panelText(w)[0], /^Question 1: Needs checking/);
+  assert.match(panelText(w)[0], /^Question 1: Unknown · Needs checking/);
 });
 
 console.log(`\n${passed} tests passed`);

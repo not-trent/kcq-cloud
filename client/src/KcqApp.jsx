@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import JSZip from 'jszip';
-import { Archive, ArrowDownToLine, ChevronLeft, ChevronRight, Cloud, Expand, FolderOpen, ImagePlus, Images, LoaderCircle, Moon, Palette, Plus, Search, Sun, Trash2, Upload, X } from 'lucide-react';
-import { createModule, deleteAllModules, deleteModule, deleteQuestionEntry, fetchModulesWithEntries, uploadModulePhoto } from './lib/supabaseData';
-import { supabaseConfigError } from './lib/supabaseClient';
+import { Archive, ArrowDownToLine, ChevronLeft, ChevronRight, Cloud, Expand, FolderOpen, ImagePlus, Images, LoaderCircle, Moon, Palette, Plus, Search, Sun, Upload, X } from 'lucide-react';
+import { createModule, fetchModulesWithEntries, uploadModulePhoto } from './lib/supabaseData';
+import { GuideLibrary } from './LibraryAccess';
+import { supabase, supabaseConfigError } from './lib/supabaseClient';
 import { suggestAnswer } from './lib/guess';
 import './kcq.css';
 
 const imageExtensions = new Set(['.avif', '.bmp', '.gif', '.heic', '.jpeg', '.jpg', '.png', '.tif', '.tiff', '.webp']);
+const qualifications = ['Higher Certificate', 'Undergraduate', 'Postgraduate', 'Other', 'Unclassified'];
+const scopeLabel = (module) => [module.qualification, module.year].filter(Boolean).join(' · ');
 const accentPalettes = [
   { id: 'sage', name: 'Sage', color: '#b7d866' },
   { id: 'teal', name: 'Teal', color: '#57c4b0' },
@@ -93,7 +96,12 @@ function MainApp() {
   const touchStartX = useRef(null);
 
   const selectedModule = modules.find((module) => module.id === selectedModuleId) || null;
-  const filteredModules = modules.filter((module) => getModuleLabel(module.name).toLowerCase().includes(moduleSearch.trim().toLowerCase()));
+  const [level, setLevel] = useState('');
+  const [year, setYear] = useState('');
+  const scope = level || 'Unclassified';
+  const validYear = !year || /^(19|20|21)[0-9]{2}$/.test(year);
+  const scoped = modules.filter(m => (!level || m.qualification === level) && (!year || m.year === year));
+  const filteredModules = scoped.filter((module) => getModuleLabel(module.name).toLowerCase().includes(moduleSearch.trim().toLowerCase()));
   const photos = selectedModule?.entries || [];
   const savedQuestions = selectedModule?.savedQuestions || [];
   const [questionSearch, setQuestionSearch] = useState('');
@@ -127,7 +135,7 @@ function MainApp() {
     if (selectId && data.some((module) => module.id === selectId)) {
       setSelectedModuleId(selectId);
     } else if (!data.some((module) => module.id === selectedModuleId)) {
-      setSelectedModuleId(data[0]?.id || '');
+      setSelectedModuleId('');
     }
   };
 
@@ -188,7 +196,7 @@ function MainApp() {
     setError('');
     setNotice('');
     try {
-      const module = await createModule(name);
+      const module = await createModule(name, scope, year);
       setModuleName('');
       await refreshModules(module.id);
       setNotice(`“${module.name}” is ready for photos.`);
@@ -222,6 +230,7 @@ function MainApp() {
 
   const importModuleGroups = async (groups) => {
     const total = [...groups.values()].reduce((sum, files) => sum + files.length, 0);
+    if (!validYear) return setError('Enter a four-digit academic year or clear the year.');
     if (!total) {
       setError('No images were found. Choose a folder containing module folders and image files.');
       return;
@@ -236,10 +245,10 @@ function MainApp() {
     try {
       const knownModules = [...modules];
       for (const [name, photosToUpload] of groups) {
-        let module = knownModules.find((item) => getModuleLabel(item.name).toLowerCase() === name.toLowerCase());
+        let module = knownModules.find((item) => item.qualification === scope && item.year === year && getModuleLabel(item.name).toLowerCase() === name.toLowerCase());
         if (!module) {
-          module = await createModule(name);
-          module = { ...module, entries: [] };
+          module = await createModule(name, scope, year);
+          module = { ...module, entries: [], year };
           knownModules.push(module);
         }
         if (!firstModuleId) firstModuleId = module.id;
@@ -304,62 +313,6 @@ function MainApp() {
     }
   };
 
-  const removePhoto = async (photo) => {
-    if (!window.confirm(`Remove “${photo.screenshotName}” from ${getModuleLabel(selectedModule.name)}?`)) return;
-    setError('');
-    try {
-      await deleteQuestionEntry(photo.id, photo.imagePath);
-      if (viewerPhotoId === photo.id) setViewerPhotoId('');
-      await refreshModules(selectedModule.id);
-      setNotice('Photo removed.');
-    } catch (deleteError) {
-      setError(deleteError.message || 'Could not remove this photo.');
-    }
-  };
-
-  const removeSavedQuestion = async (item) => {
-    if (!window.confirm('Remove this saved question?')) return;
-    setError('');
-    try {
-      await deleteQuestionEntry(item.id, null);
-      await refreshModules(selectedModule.id);
-    } catch (deleteError) {
-      setError(deleteError.message || 'Could not remove this question.');
-    }
-  };
-
-  const removeModule = async () => {
-    if (!selectedModule || !window.confirm(`Delete the module “${getModuleLabel(selectedModule.name)}” and its ${photos.length} photos? This cannot be undone.`)) return;
-    setError('');
-    try {
-      await deleteModule(selectedModule.id);
-      setViewerPhotoId('');
-      await refreshModules('');
-      setNotice('Module deleted.');
-    } catch (deleteError) {
-      setError(deleteError.message || 'Could not delete this module.');
-    }
-  };
-
-  const removeAllModules = async () => {
-    const answer = window.prompt(`This permanently deletes ALL ${modules.length} modules and ${totalPhotos} photos. Type DELETE to confirm.`);
-    if (answer?.trim() !== 'DELETE') return;
-    setUploading(true);
-    setError('');
-    try {
-      await deleteAllModules();
-      setViewerPhotoId('');
-      setSelectedModuleId('');
-      await refreshModules('');
-      setNotice('All modules and photos were deleted.');
-    } catch (deleteError) {
-      await refreshModules('').catch(() => {});
-      setError(deleteError.message || 'Could not delete everything.');
-    } finally {
-      setUploading(false);
-    }
-  };
-
   const installApp = async () => {
     if (!installPrompt) return;
     await installPrompt.prompt();
@@ -373,24 +326,36 @@ function MainApp() {
       <aside className="sidebar">
         <a className="brand" href="/" aria-label="KCQ Cloud home">
           <span className="brand-mark"><Images size={19} strokeWidth={2.2} /></span>
-          <span className="brand-copy"><strong>KCQ Cloud</strong><small>YOUR IMAGE LIBRARY</small></span>
+          <span className="brand-copy"><strong>KCQ Cloud</strong><small>STUDY LIBRARY</small></span>
         </a>
 
+        <div className="scope-fields">
+          <label>Qualification<select value={level} onChange={e => {
+            setLevel(e.target.value); setYear(''); setSelectedModuleId(''); setModuleSearch(''); setNotice(''); setError('');
+          }}>
+            <option value="">All qualifications</option>
+            {qualifications.map(q => <option key={q} value={q}>{q} ({modules.filter(m => m.qualification === q).length})</option>)}
+          </select></label>
+          <label>Year<input type="text" inputMode="numeric" list="years" placeholder="All" maxLength={4} value={year}
+            onChange={e => { setYear(e.target.value.replace(/[^0-9]/g, '')); setSelectedModuleId(''); setNotice(''); }} /></label>
+          <datalist id="years">{[...new Set(modules.filter(m => !level || m.qualification === level).map(m=>m.year).filter(Boolean))].sort().reverse().map(y => <option key={y} value={y} />)}</datalist>
+        </div>
         <div className="sidebar-section-heading">
-          <span>YOUR MODULES</span><span className="module-total">{modules.length.toString().padStart(2, '0')}</span>
+          <span>YOUR MODULES</span><span className="module-total">{scoped.length.toString().padStart(2, '0')}</span>
         </div>
         <form className="module-form" onSubmit={addModule}>
           <label className="sr-only" htmlFor="module-name">New module name</label>
-          <input id="module-name" value={moduleName} onChange={(event) => setModuleName(event.target.value)} placeholder="Name a module" maxLength={80} />
-          <button type="submit" className="add-module-button" disabled={!moduleName.trim()} aria-label="Create module" title="Create module"><Plus size={18} /></button>
+          <input id="module-name" value={moduleName} onChange={(event) => setModuleName(event.target.value)} placeholder={level ? "New module" : "New unclassified module"} maxLength={80} />
+          <button type="submit" className="add-module-button" disabled={!moduleName.trim() || !validYear} aria-label="Create module" title="Create module"><Plus size={18} /></button>
         </form>
         <label className="search-box module-search"><Search size={16} /><span className="sr-only">Search modules</span><input aria-label="Search modules" value={moduleSearch} onChange={(event) => setModuleSearch(event.target.value)} placeholder="Find a module" /></label>
 
         <nav className="module-nav" aria-label="Modules">
+          <button type="button" className={`module-link${!selectedModule ? ' is-active' : ''}`} onClick={() => { setSelectedModuleId(''); setSearch(''); setNotice(''); setError(''); }}>Overview</button>
           {filteredModules.map((module) => (
             <button key={module.id} type="button" className={`module-link${module.id === selectedModuleId ? ' is-active' : ''}`} onClick={() => { setSelectedModuleId(module.id); setSearch(''); setNotice(''); setError(''); }}>
               <span className="module-dot" />
-              <span className="module-link-name">{getModuleLabel(module.name)}</span>
+              <span className="module-link-name">{getModuleLabel(module.name)}<small>{scopeLabel(module)}</small></span>
               <span className="module-photo-count">{module.entries.length + (module.savedQuestions?.length || 0)}</span>
             </button>
           ))}
@@ -432,15 +397,13 @@ function MainApp() {
         <div className="content-wrap">
           <section className="welcome-row">
             <div>
-              <p className="eyebrow">A LITTLE MORE ORGANIZED</p>
-              <h1>{selectedModule ? getModuleLabel(selectedModule.name) : 'Your image library'}</h1>
-              <p className="welcome-copy">{selectedModule ? `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'} · ${savedQuestions.length} saved ${savedQuestions.length === 1 ? 'question' : 'questions'}` : 'Keep every screenshot in its place.'}</p>
+              <p className="eyebrow">SHARED LIBRARY</p>
+              <h1>{selectedModule ? getModuleLabel(selectedModule.name) : level || 'Study library'}</h1>
+              <p className="welcome-copy">{selectedModule ? `${scopeLabel(selectedModule)} · ${photos.length} ${photos.length === 1 ? 'photo' : 'photos'} · ${savedQuestions.length} saved ${savedQuestions.length === 1 ? 'question' : 'questions'}` : scoped.length + ' modules · ' + scoped.reduce((sum, m) => sum + m.savedQuestions.length, 0) + ' questions · ' + scoped.reduce((sum,m) => sum + m.entries.length, 0) + ' photos'}</p>
             </div>
             <div className="welcome-actions">
               <button type="button" className="import-action" onClick={() => folderInput.current?.click()} disabled={uploading}><FolderOpen size={16} />Import folder</button>
               <button type="button" className="import-action" onClick={() => zipInput.current?.click()} disabled={uploading}><Archive size={16} />Import ZIP</button>
-              {selectedModule && <button type="button" className="import-action danger-action" onClick={removeModule} disabled={uploading}><Trash2 size={16} />Delete module</button>}
-              {modules.length > 0 && <button type="button" className="import-action danger-action" onClick={removeAllModules} disabled={uploading}><Trash2 size={16} />Delete all</button>}
               {selectedModule && <button type="button" className="primary-button" onClick={() => fileInput.current?.click()} disabled={uploading}>
                 {uploading ? <LoaderCircle className="spin" size={18} /> : <Upload size={17} />}
                 {uploading ? 'Uploading' : 'Upload photos'}
@@ -464,7 +427,12 @@ function MainApp() {
             <span className="collection-import-hint">Module folders become modules</span>
           </section>
 
-          {!selectedModule && !loading && (
+          {!selectedModule && !loading && !!modules.length && <div className="guide-panel"><h2>Choose a module</h2>
+            <div className="module-grid">{filteredModules.map(m => <button className="module-choice" key={m.id} onClick={() => { setSelectedModuleId(m.id); setSearch(''); setNotice(''); }}>{getModuleLabel(m.name)}<small>{scopeLabel(m)} · {m.savedQuestions.length} questions</small></button>)}</div>
+            {!filteredModules.length && <p>No matching modules. Change the filters or create a module above.</p>}
+          </div>}
+          {supabase && !loading && <GuideLibrary key={selectedModuleId} moduleId={selectedModuleId} scopeIds={level || year ? scoped.map(m => m.id) : null} />}
+          {!selectedModule && !loading && !modules.length && (
             <section className="first-module glass-panel">
               <span className="first-module-icon"><ImagePlus size={24} /></span>
               <div><h2>Start with a module</h2><p>Create a module on the left. Then add photos to keep everything together.</p></div>
@@ -482,18 +450,19 @@ function MainApp() {
                   <div className="question-list">
                     {filteredQuestions.map((item) => (
                       <article className="question-card" key={item.id}>
-                        <button type="button" className="question-remove" title="Remove question" aria-label="Remove question" onClick={() => removeSavedQuestion(item)}><Trash2 size={15} /></button>
+
+                        <span className="trust" data-trust={item.trust}>{item.trust}</span>
                         <p className="question-text">{item.question}</p>
-                        {item.answer
-                          ? <p className="question-answer">Answer: {item.answer}</p>
+                        {item.trust === 'Disputed' ? <p className="question-unconfirmed">Conflicting reviews · Marked correct: {item.confirmed.join(' / ')}{item.wrong.length ? ' · Marked wrong: ' + item.wrong.join(' / ') : ''}</p> : item.answer
+                          ? <p className="question-answer">{item.trust === 'Unknown' ? 'Saved answer (origin unknown)' : 'Answer'}: {item.answer}</p>
                           : <p className="question-unconfirmed">Answer not confirmed yet{item.wrong.length ? ` — not: ${item.wrong.join(' / ')}` : ''}</p>}
-                        {!item.answer && (() => {
+                        {!item.answer && item.trust !== 'Disputed' && item.wrong.length > 0 && (() => {
                           const guess = suggestAnswer(item);
-                          return guess ? <p className="question-guess">Try this: {guess.option} <small>(best guess, {guess.remaining} {guess.remaining === 1 ? 'option' : 'options'} left — not confirmed)</small></p> : null;
+                          return guess ? <p className="question-guess">Inferred: {guess.option} <small>(best guess, {guess.remaining} {guess.remaining === 1 ? 'option' : 'options'} left — not confirmed)</small></p> : null;
                         })()}
                         {item.options.length > 0 && (
                           <ul className="question-options">
-                            {item.options.map((option) => <li key={option} className={option === item.answer ? 'is-correct' : item.wrong.includes(option) ? 'is-wrong' : ''}>{option}</li>)}
+                            {item.options.map((option) => <li key={option} className={item.trust === 'Verified' && option === item.answer ? 'is-correct' : item.wrong.includes(option) ? 'is-wrong' : ''}>{option}</li>)}
                           </ul>
                         )}
                       </article>
@@ -518,7 +487,7 @@ function MainApp() {
                 <div className="photo-grid">
                   {filteredPhotos.map((photo) => (
                     <article className="photo-card" key={photo.id}>
-                      <div className="photo-image-wrap"><button type="button" className="photo-open" onClick={() => setViewerPhotoId(photo.id)} aria-label={`Open ${photo.screenshotName}`}><img src={photo.screenshot} alt="" loading="lazy" /><span className="photo-open-hint"><Expand size={15} /></span></button><button type="button" className="photo-remove" title="Remove photo" aria-label={`Remove ${photo.screenshotName}`} onClick={() => removePhoto(photo)}><Trash2 size={16} /></button></div>
+                      <div className="photo-image-wrap"><button type="button" className="photo-open" onClick={() => setViewerPhotoId(photo.id)} aria-label={`Open ${photo.screenshotName}`}><img src={photo.screenshot} alt="" loading="lazy" /><span className="photo-open-hint"><Expand size={15} /></span></button></div>
                       <div className="photo-caption"><span title={photo.screenshotName}>{photo.screenshotName || 'Untitled photo'}</span><time>{photo.createdAt ? new Date(photo.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</time></div>
                     </article>
                   ))}

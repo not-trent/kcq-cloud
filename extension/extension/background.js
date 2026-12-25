@@ -98,7 +98,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   }
   if (message?.type !== 'save') return false;
   KCQ.saveQuestions(message.moduleName, message.items)
-    .then((result) => sendResponse({ ok: true, ...result }))
+    .then((result) => { bankCache = { rows: null, at: 0 }; sendResponse({ ok: true, ...result }); })
     .catch((error) => sendResponse({ ok: false, error: error.message }));
   return true;
 });

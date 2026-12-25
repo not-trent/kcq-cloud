@@ -17,10 +17,12 @@ function render() {
   found.forEach((row) => {
     const card = el('div', 'card');
     card.append(el('small', '', row.moduleName), el('p', 'q', row.question));
-    if (row.answer) card.append(el('p', 'a', `Answer: ${row.answer}`));
-    else card.append(el('p', 'u', `Answer not confirmed${row.wrong.length ? ` — wrong: ${row.wrong.join(' / ')}` : ''}`));
     const guess = KCQ.suggest(row);
-    if (!row.answer && guess) {
+    card.append(el('small', '', guess && row.wrong.length ? 'Inferred' : row.trust));
+    if (row.trust === 'Disputed') card.append(el('p', 'u', 'Conflicting reviews: ' + row.confirmed.join(' / ') + ' · marked wrong: ' + row.wrong.join(' / ')));
+    else if (row.answer) card.append(el('p', 'a', `Answer: ${row.answer}`));
+    else card.append(el('p', 'u', `Answer not confirmed${row.wrong.length ? ` — wrong: ${row.wrong.join(' / ')}` : ''}`));
+    if (!row.answer && guess && row.wrong.length) {
       const how = guess.remaining === 1 ? 'only option left after eliminating wrong picks' : `most likely of ${guess.remaining} left after eliminating wrong picks`;
       card.append(el('p', 'g', `Likely answer: ${guess.option} (${how})`));
     }

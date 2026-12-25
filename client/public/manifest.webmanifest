@@ -1,7 +1,7 @@
 {
   "name": "KCQ Cloud",
   "short_name": "KCQ Cloud",
-  "description": "A simple, shared cloud library for KCQ photos, organized by module.",
+  "description": "Study guides, questions and photos organized by qualification, year and module.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

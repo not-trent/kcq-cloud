@@ -203,14 +203,15 @@ const KCQAI = (() => {
   // Confirmed answers win. Otherwise drop known-wrong options and pick the remaining / most likely one.
   function fromKnown(question, row) {
     if (!row) return null;
+    if (row.trust === 'Disputed') return { needsChecking: true, source: 'disputed', reason: 'Conflicting review results.' };
     const { text, options } = question;
     const wrongKeys = new Set((row.wrong || []).map(norm));
     const eliminated = options.filter((option) => option.text && wrongKeys.has(norm(option.text)));
     const withEliminated = (result) => (eliminated.length ? { ...result, eliminated } : result);
 
-    if (row.answer) {
+    if (row.answer && ['Verified', 'Inferred'].includes(row.trust)) {
       const savedOption = options.find((option) => norm(option.text) === norm(row.answer));
-      if (savedOption) return withEliminated({ letter: savedOption.letter, confidence: 'high', source: 'saved' });
+      if (savedOption) return withEliminated({ letter: savedOption.letter, confidence: row.trust === 'Inferred' ? 'medium' : 'high', source: row.trust === 'Inferred' ? 'elimination' : 'saved' });
     }
 
     const remaining = options.filter((option) => option.text && !wrongKeys.has(norm(option.text)));
@@ -238,7 +239,12 @@ const KCQAI = (() => {
 
       // Images/diagrams are ignored. The extracted stem text is used for saved matches and optional AI.
       const bank = (await deps.getBank?.()) || [];
-      const known = fromKnown(question, bank.find((row) => sameQuestion(row.question, text)));
+      const matches = bank.filter(row => (!row.moduleName || !moduleName || norm(row.moduleName) === norm(moduleName)
+        || norm(row.moduleName.replace(/ \[[^\]]+\]$/, '')) === norm(moduleName)) && sameQuestion(row.question, text));
+      if (new Set(matches.map(r => r.module_id || r.moduleName)).size > 1) {
+        return { needsChecking:true, reason:'Multiple editions match. Check the qualification and year in the library.' };
+      }
+      const known = fromKnown(question, matches[0]);
       if (known) return known;
 
       const { excerpts, source: evidence, libraryError } = await findExcerpts(deps, moduleName, `${text} ${options.map((option) => option.text).join(' ')}`);

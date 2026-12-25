@@ -127,13 +127,14 @@ function addLookupBubble() {
     found.forEach((row) => {
       const card = el('div', 'card', '');
       card.append(el('small', '', row.moduleName), el('p', 'q', row.question));
-      card.append(row.answer
+      card.append(el('small', '', row.trust));
+      card.append(row.trust === 'Disputed' ? el('p', 'u', 'Conflicting reviews: ' + row.confirmed.join(' / ') + ' · marked wrong: ' + row.wrong.join(' / ')) : row.answer
         ? el('p', 'a', `Answer: ${row.answer}`)
         : el('p', 'u', `Answer not confirmed${row.wrong.length ? ` — wrong: ${row.wrong.join(' / ')}` : ''}`));
       const guess = KCQ.suggest(row);
-      if (guess) {
+      if (guess && row.wrong.length) {
         const how = guess.remaining === 1 ? 'only option left after eliminating wrong picks' : `most likely of ${guess.remaining} left after eliminating wrong picks`;
-        card.append(el('p', 'g', `Likely answer: ${guess.option} (${how})`));
+        card.append(el('p', 'g', `Inferred: ${guess.option} (${how})`));
       }
       resultsEl.append(card);
     });

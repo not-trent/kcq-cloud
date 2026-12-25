@@ -8,4 +8,4 @@ export const supabaseConfigError = !supabaseUrl || !supabaseAnonKey
   : '';
 
 // Client only ever uses the anon key — never the service role key.
-export const supabase = supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null;
+export const supabase = supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey, { auth: { storage: sessionStorage, detectSessionInUrl: false } }) : null;

@@ -12,6 +12,7 @@
     "@supabase/supabase-js": "^2.45.4",
     "jszip": "^3.10.2",
     "lucide-react": "^1.52.0",
+    "pdfjs-dist": "^5.7.284",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tesseract.js": "^5.1.1"
