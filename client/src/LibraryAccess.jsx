@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { guideInfo, linkedIds, matchesLevel, moduleInfo, programmes, scopeLabel } from './lib/catalogue';
 import FigureNotes from './FigureNotes';
 import { supabase } from './lib/supabaseClient';
 
-export function GuideLibrary({ moduleId, scopeIds }) {
+export function GuideLibrary({ moduleId, modules, scopeIds, level, programme, year, revision, onChange, onSelect }) {
   const [docs, setDocs] = useState([]);
-  const [revision, setRevision] = useState(0);
+  const [search, setSearch] = useState('');
+  const [linkFilter, setLinkFilter] = useState('');
+  const [page, setPage] = useState(1);
   const [draft, setDraft] = useState(null);
   const [reading, setReading] = useState(null);
   const [busy, setBusy] = useState('');
@@ -14,7 +17,7 @@ export function GuideLibrary({ moduleId, scopeIds }) {
   useEffect(() => {
     let active = true;
     let query = supabase.from('guide_documents')
-      .select('id,title,char_count,completeness,review_status,guide_sources(module_id)')
+      .select('id,title,char_count,completeness,review_status,stated_module,stated_edition,figure_parent,guide_sources(module_id,module_assignment)')
       .order('title');
     query = query.eq('review_status', 'approved');
     query.then(({ data, error }) => {
@@ -25,8 +28,21 @@ export function GuideLibrary({ moduleId, scopeIds }) {
     return () => { active = false; };
   }, [moduleId, revision]);
 
-  const visible = docs.filter(doc => moduleId ? doc.guide_sources.some(s => s.module_id === moduleId)
-    : !scopeIds || doc.guide_sources.some(s => scopeIds.includes(s.module_id)));
+  const moduleById = new Map(modules.map(module => [module.id, module]));
+  const visible = docs.map(doc => ({
+    ...doc, info: guideInfo(doc), links: linkedIds(doc).map(id => moduleById.get(id)).filter(Boolean)
+  })).filter(doc => {
+    const {info, links} = doc;
+    if (moduleId && !links.some(module => module.id === moduleId)) return false;
+    if (!moduleId && scopeIds && !links.some(module => scopeIds.includes(module.id))) {
+      if (year || !matchesLevel(level, info.level) || (programme && !info.ids.includes(Number(programme)))) return false;
+    }
+    if (!moduleId && linkFilter && (linkFilter === 'linked') !== Boolean(links.length)) return false;
+    const names = programmes.filter(p => info.ids.includes(p.id)).map(p => p.name);
+    return [info.title, doc.title, info.school, info.programme, ...names, ...links.map(m => m.name)]
+      .join(' ').toLowerCase().includes(search.trim().toLowerCase());
+  }).sort((a,b) => a.info.title.localeCompare(b.info.title) || a.title.localeCompare(b.title));
+  useEffect(() => { setPage(1); }, [level, programme, year]);
 
   async function run(message, action) {
     setBusy(message);
@@ -61,7 +77,7 @@ export function GuideLibrary({ moduleId, scopeIds }) {
       setNotice(data === 'duplicate' ? 'Already in this module. The incoming copy and any draft notes were discarded.'
         : data === 'linked' ? 'This text already exists. Linked the existing guide to this module.'
         : 'Guide text saved and ready to search.');
-      setRevision(v => v + 1);
+      onChange();
     });
   }
 
@@ -81,12 +97,18 @@ export function GuideLibrary({ moduleId, scopeIds }) {
   }
 
   return <section className="guide-panel">
-    <div className="guide-row"><h2>{moduleId ? 'Module guides' : 'All guides'} · {visible.length}</h2>
+    <div className="guide-row"><h2>{moduleId ? 'Module guides' : 'Guide library'} · {visible.length}</h2>
       {moduleId && <label className="import-action">Import PDF
         <input className="sr-only" type="file" accept=".pdf,application/pdf" disabled={!!busy} onChange={inspect} />
       </label>}
     </div>
     <small>{moduleId ? 'Review your text before sharing. The PDF stays on your device. Duplicate text in this module is discarded along with any new notes.' : 'Choose a module to contribute a PDF.'}</small>
+    {!moduleId && <div className="guide-filters">
+      <label>Find a guide<input type="search" value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} placeholder="Module, programme or file name" /></label>
+      <label>Module link<select value={linkFilter} onChange={e => { setLinkFilter(e.target.value); setPage(1); }}>
+        <option value="">All guides</option><option value="linked">Linked to a module</option><option value="unlinked">Awaiting a module link</option>
+      </select></label>
+    </div>}
     {busy && <p role="status">{busy}</p>}
     {notice && <p role="status">{notice}</p>}
     {error && <p role="alert">{error}</p>}
@@ -102,12 +124,26 @@ export function GuideLibrary({ moduleId, scopeIds }) {
         <button className="import-action" disabled={!!busy} onClick={() => setDraft(null)}>Cancel</button>
       </div>
     </div>}
-    {visible.map(doc => <div key={doc.id}>
+    {visible.slice(0, page * 12).map(doc => <article className="guide-record" key={doc.id}>
       <div className="guide-row">
         <button className="guide-title" disabled={!!busy} onClick={() => read(doc)} aria-expanded={reading?.id === doc.id}>
-          {doc.title} · {doc.char_count.toLocaleString()} characters{doc.completeness === 'partial' && ' · Partial'}
+          {doc.info.title}{doc.figure_parent && ' · Figure notes'}{doc.completeness === 'partial' && ' · Partial'}
         </button>
       </div>
+      <small>{[doc.info.school, doc.info.level === 'Unclassified' ? '' : doc.info.level, doc.info.edition && 'Edition ' + doc.info.edition,
+        doc.info.nqf && 'Module NQF ' + doc.info.nqf, doc.info.credits && doc.info.credits + ' module credits', doc.char_count?.toLocaleString() + ' characters'].filter(Boolean).join(' · ')}</small>
+      {!moduleId && !doc.figure_parent && <div className="guide-module-links">
+        {doc.links.length ? doc.links.map(module => <button type="button" className="import-action" key={module.id} onClick={() => onSelect(module.id)}>
+          {moduleInfo(module).title} · {scopeLabel(module)}
+        </button>) : <small>Awaiting a module link</small>}
+      </div>}
+      {(doc.info.ids.length > 0 || doc.info.programme || doc.info.title !== doc.title) && <details>
+        <summary>Guide details</summary>
+        <small>{doc.title}</small>
+        {doc.info.programme && <p>{doc.info.programme}</p>}
+        {doc.info.ids.length > 0 && <ul>{programmes.filter(p => doc.info.ids.includes(p.id)).map(p =>
+          <li key={p.id}><a href={p.url} target="_blank" rel="noreferrer">{p.name}</a></li>)}</ul>}
+      </details>}
       {reading?.id === doc.id && <><textarea aria-label={doc.title} readOnly value={reading.body} />
         <button className="import-action" onClick={() => {
           const link = document.createElement('a');
@@ -116,6 +152,8 @@ export function GuideLibrary({ moduleId, scopeIds }) {
           link.click();
           setTimeout(() => URL.revokeObjectURL(link.href), 2000);
         }}>Download Markdown</button></>}
-    </div>)}
+    </article>)}
+    {!visible.length && !error && <p>{moduleId ? 'No guide text linked to this module yet.' : 'No guides match these filters.'}</p>}
+    {visible.length > page * 12 && <button type="button" className="import-action" onClick={() => setPage(page + 1)}>Show more guides ({visible.length - page * 12} remaining)</button>}
   </section>;
 }

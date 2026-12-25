@@ -2,14 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import JSZip from 'jszip';
 import { Archive, ArrowDownToLine, ChevronLeft, ChevronRight, Cloud, Expand, FolderOpen, ImagePlus, Images, LoaderCircle, Moon, Palette, Plus, Search, Sun, Upload, X } from 'lucide-react';
 import { createModule, fetchModulesWithEntries, uploadModulePhoto } from './lib/supabaseData';
+import { qualifications, programmes, matchesModule, matchesLevel, moduleInfo, scopeLabel } from './lib/catalogue';
 import { GuideLibrary } from './LibraryAccess';
 import { supabase, supabaseConfigError } from './lib/supabaseClient';
 import { suggestAnswer } from './lib/guess';
 import './kcq.css';
 
 const imageExtensions = new Set(['.avif', '.bmp', '.gif', '.heic', '.jpeg', '.jpg', '.png', '.tif', '.tiff', '.webp']);
-const qualifications = ['Higher Certificate', 'Undergraduate', 'Postgraduate', 'Other', 'Unclassified'];
-const scopeLabel = (module) => [module.qualification, module.year].filter(Boolean).join(' · ');
 const accentPalettes = [
   { id: 'sage', name: 'Sage', color: '#b7d866' },
   { id: 'teal', name: 'Teal', color: '#57c4b0' },
@@ -97,10 +96,13 @@ function MainApp() {
 
   const selectedModule = modules.find((module) => module.id === selectedModuleId) || null;
   const [level, setLevel] = useState('');
+  const [programme, setProgramme] = useState('');
+  const [guideRevision, setGuideRevision] = useState(0);
   const [year, setYear] = useState('');
   const scope = level || 'Unclassified';
   const validYear = !year || /^(19|20|21)[0-9]{2}$/.test(year);
-  const scoped = modules.filter(m => (!level || m.qualification === level) && (!year || m.year === year));
+  const scoped = modules.filter(m => matchesModule(m, level, programme, year));
+  const selectedProgramme = programmes.find(p => p.id === Number(programme));
   const filteredModules = scoped.filter((module) => getModuleLabel(module.name).toLowerCase().includes(moduleSearch.trim().toLowerCase()));
   const photos = selectedModule?.entries || [];
   const savedQuestions = selectedModule?.savedQuestions || [];
@@ -331,14 +333,18 @@ function MainApp() {
 
         <div className="scope-fields">
           <label>Qualification<select value={level} onChange={e => {
-            setLevel(e.target.value); setYear(''); setSelectedModuleId(''); setModuleSearch(''); setNotice(''); setError('');
+            setLevel(e.target.value); setProgramme(''); setYear(''); setSelectedModuleId(''); setModuleSearch(''); setNotice(''); setError('');
           }}>
             <option value="">All qualifications</option>
-            {qualifications.map(q => <option key={q} value={q}>{q} ({modules.filter(m => m.qualification === q).length})</option>)}
+            {qualifications.map(q => <option key={q} value={q}>{q} ({modules.filter(m => matchesModule(m, q, '', '')).length})</option>)}
           </select></label>
-          <label>Year<input type="text" inputMode="numeric" list="years" placeholder="All" maxLength={4} value={year}
+          <label>Academic year<input type="text" inputMode="numeric" list="years" placeholder="All" maxLength={4} value={year}
             onChange={e => { setYear(e.target.value.replace(/[^0-9]/g, '')); setSelectedModuleId(''); setNotice(''); }} /></label>
-          <datalist id="years">{[...new Set(modules.filter(m => !level || m.qualification === level).map(m=>m.year).filter(Boolean))].sort().reverse().map(y => <option key={y} value={y} />)}</datalist>
+          <datalist id="years">{[...new Set(modules.map(m => moduleInfo(m).year).filter(Boolean))].sort().reverse().map(y => <option key={y} value={y} />)}</datalist>
+          <label className="programme-filter">MANCOSA programme<select value={programme} onChange={e => { setProgramme(e.target.value); setSelectedModuleId(''); setModuleSearch(''); }}>
+            <option value="">All programmes</option>
+            {programmes.filter(p => matchesLevel(level, p.level)).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select></label>
         </div>
         <div className="sidebar-section-heading">
           <span>YOUR MODULES</span><span className="module-total">{scoped.length.toString().padStart(2, '0')}</span>
@@ -355,7 +361,7 @@ function MainApp() {
           {filteredModules.map((module) => (
             <button key={module.id} type="button" className={`module-link${module.id === selectedModuleId ? ' is-active' : ''}`} onClick={() => { setSelectedModuleId(module.id); setSearch(''); setNotice(''); setError(''); }}>
               <span className="module-dot" />
-              <span className="module-link-name">{getModuleLabel(module.name)}<small>{scopeLabel(module)}</small></span>
+              <span className="module-link-name">{moduleInfo(module).title}<small>{scopeLabel(module)}</small></span>
               <span className="module-photo-count">{module.entries.length + (module.savedQuestions?.length || 0)}</span>
             </button>
           ))}
@@ -398,7 +404,7 @@ function MainApp() {
           <section className="welcome-row">
             <div>
               <p className="eyebrow">SHARED LIBRARY</p>
-              <h1>{selectedModule ? getModuleLabel(selectedModule.name) : level || 'Study library'}</h1>
+              <h1>{selectedModule ? moduleInfo(selectedModule).title : selectedProgramme?.name || level || 'Study library'}</h1>
               <p className="welcome-copy">{selectedModule ? `${scopeLabel(selectedModule)} · ${photos.length} ${photos.length === 1 ? 'photo' : 'photos'} · ${savedQuestions.length} saved ${savedQuestions.length === 1 ? 'question' : 'questions'}` : scoped.length + ' modules · ' + scoped.reduce((sum, m) => sum + m.savedQuestions.length, 0) + ' questions · ' + scoped.reduce((sum,m) => sum + m.entries.length, 0) + ' photos'}</p>
             </div>
             <div className="welcome-actions">
@@ -413,6 +419,15 @@ function MainApp() {
             <input ref={folderInput} className="sr-only" type="file" accept="image/*" multiple webkitdirectory="" directory="" onChange={(event) => importFolder(event.target.files)} />
             <input ref={zipInput} className="sr-only" type="file" accept=".zip,application/zip" onChange={(event) => importZip(event.target.files?.[0])} />
           </section>
+          {selectedProgramme && !selectedModule && <p className="catalogue-note">
+            {selectedProgramme.level} · NQF {selectedProgramme.nqf} · {selectedProgramme.credits} programme credits · <a href={selectedProgramme.url} target="_blank" rel="noreferrer">MANCOSA 2026 prospectus</a>
+          </p>}
+          {selectedModule && moduleInfo(selectedModule).ids.length > 0 && <details className="guide-panel">
+            <summary>{moduleInfo(selectedModule).review ? 'Programme matches to review' : 'MANCOSA programme matches'}</summary>
+            {moduleInfo(selectedModule).review && <p>The January offering says Semester 2. The degree schedules list Semester 1 and the Higher Certificate lists the module without a semester.</p>}
+            <ul>{programmes.filter(p => moduleInfo(selectedModule).ids.includes(p.id)).map(p =>
+              <li key={p.id}><a href={p.url} target="_blank" rel="noreferrer">{p.name}</a> · NQF {p.nqf}</li>)}</ul>
+          </details>}
 
           {(error || notice) && <div className={`feedback ${error ? 'feedback-error' : 'feedback-success'}`} role={error ? 'alert' : 'status'}>{error || notice}<button type="button" onClick={() => { setError(''); setNotice(''); }} aria-label="Dismiss message"><X size={16} /></button></div>}
 
@@ -428,10 +443,10 @@ function MainApp() {
           </section>
 
           {!selectedModule && !loading && !!modules.length && <div className="guide-panel"><h2>Choose a module</h2>
-            <div className="module-grid">{filteredModules.map(m => <button className="module-choice" key={m.id} onClick={() => { setSelectedModuleId(m.id); setSearch(''); setNotice(''); }}>{getModuleLabel(m.name)}<small>{scopeLabel(m)} · {m.savedQuestions.length} questions</small></button>)}</div>
+            <div className="module-grid">{filteredModules.map(m => <button className="module-choice" key={m.id} onClick={() => { setSelectedModuleId(m.id); setSearch(''); setNotice(''); }}>{moduleInfo(m).title}<small>{scopeLabel(m)} · {m.savedQuestions.length} questions</small></button>)}</div>
             {!filteredModules.length && <p>No matching modules. Change the filters or create a module above.</p>}
           </div>}
-          {supabase && !loading && <GuideLibrary key={selectedModuleId} moduleId={selectedModuleId} scopeIds={level || year ? scoped.map(m => m.id) : null} />}
+          {supabase && !loading && <GuideLibrary key={selectedModuleId} moduleId={selectedModuleId} modules={modules} scopeIds={level || programme || year ? scoped.map(m => m.id) : null} level={level} programme={programme} year={year} revision={guideRevision} onChange={() => setGuideRevision(v => v + 1)} onSelect={setSelectedModuleId} />}
           {!selectedModule && !loading && !modules.length && (
             <section className="first-module glass-panel">
               <span className="first-module-icon"><ImagePlus size={24} /></span>

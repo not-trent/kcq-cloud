@@ -328,3 +328,11 @@ h1 { margin: 0; color: #1f2b2b; font-family: 'Space Grotesk', 'Segoe UI', sans-s
  .module-link-name {max-width:215px}
  .guide-panel {padding:14px}
 }
+
+.scope-fields .programme-filter { grid-column: 1 / -1; }
+.guide-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:12px; align-items:end; }
+.guide-filters select { display:block; width:100%; margin-top:6px; padding:12px; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+.guide-record { border-top:1px solid var(--line); padding:10px 0; overflow-wrap:anywhere; }
+.guide-record summary, .guide-panel summary { cursor:pointer; }
+.guide-record details, .guide-module-links { margin-top:8px; }
+.guide-module-links { display:flex; flex-wrap:wrap; gap:8px; }

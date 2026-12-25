@@ -1,0 +1,1727 @@
+{
+  "programmes": [
+    {
+      "id": 93811,
+      "name": "Higher Certificate in Accounting",
+      "nqf": 5,
+      "credits": 120,
+      "page": 8,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=8"
+    },
+    {
+      "id": 96746,
+      "name": "Higher Certificate in Business Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 9,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=9"
+    },
+    {
+      "id": 122727,
+      "name": "Higher Certificate in Coding",
+      "nqf": 5,
+      "credits": 120,
+      "page": 10,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=10"
+    },
+    {
+      "id": 118279,
+      "name": "Higher Certificate in Digital Marketing",
+      "nqf": 5,
+      "credits": 120,
+      "page": 11,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=11"
+    },
+    {
+      "id": 104528,
+      "name": "Higher Certificate in Events Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 12,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=12"
+    },
+    {
+      "id": 120340,
+      "name": "Higher Certificate in Healthcare Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 13,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=13"
+    },
+    {
+      "id": 96080,
+      "name": "Higher Certificate in Human Resource Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 14,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=14"
+    },
+    {
+      "id": 93709,
+      "name": "Higher Certificate in Information Technology",
+      "nqf": 5,
+      "credits": 120,
+      "page": 15,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=15"
+    },
+    {
+      "id": 122733,
+      "name": "Higher Certificate in Logistics Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 16,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=16"
+    },
+    {
+      "id": 96713,
+      "name": "Higher Certificate in Local Government and Development Management",
+      "nqf": 5,
+      "credits": 140,
+      "page": 17,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=17"
+    },
+    {
+      "id": 96455,
+      "name": "Higher Certificate in Marketing",
+      "nqf": 5,
+      "credits": 120,
+      "page": 18,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=18"
+    },
+    {
+      "id": 117726,
+      "name": "Higher Certificate in Paralegal Studies",
+      "nqf": 5,
+      "credits": 120,
+      "page": 19,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=19"
+    },
+    {
+      "id": 97198,
+      "name": "Higher Certificate in Project Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 20,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=20"
+    },
+    {
+      "id": 93812,
+      "name": "Higher Certificate in Public Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 21,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=21"
+    },
+    {
+      "id": 99511,
+      "name": "Higher Certificate in Public Sector Procurement",
+      "nqf": 5,
+      "credits": 120,
+      "page": 22,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=22"
+    },
+    {
+      "id": 103103,
+      "name": "Higher Certificate in Social Media and Communication",
+      "nqf": 5,
+      "credits": 120,
+      "page": 23,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=23"
+    },
+    {
+      "id": 93708,
+      "name": "Higher Certificate in Supply Chain Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 24,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=24"
+    },
+    {
+      "id": 99384,
+      "name": "Higher Certificate in Tax Administration",
+      "nqf": 5,
+      "credits": 120,
+      "page": 25,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=25"
+    },
+    {
+      "id": 118318,
+      "name": "Higher Certificate in Tourism Management",
+      "nqf": 5,
+      "credits": 120,
+      "page": 26,
+      "level": "Higher Certificate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=26"
+    },
+    {
+      "id": 93710,
+      "name": "Advanced Certificate in Financial Planning",
+      "nqf": 6,
+      "credits": 120,
+      "page": 27,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=27"
+    },
+    {
+      "id": 96712,
+      "name": "Advanced Certificate in Management Studies",
+      "nqf": 6,
+      "credits": 120,
+      "page": 28,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=28"
+    },
+    {
+      "id": 118630,
+      "name": "Advanced Diploma in Business Analysis",
+      "nqf": 7,
+      "credits": 120,
+      "page": 29,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=29"
+    },
+    {
+      "id": 104763,
+      "name": "Advanced Diploma in Business Management",
+      "nqf": 7,
+      "credits": 120,
+      "page": 30,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=30"
+    },
+    {
+      "id": 121047,
+      "name": "Advanced Diploma in Public Administration",
+      "nqf": 7,
+      "credits": 120,
+      "page": 31,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=31"
+    },
+    {
+      "id": 62116,
+      "name": "Bachelor of Business Administration",
+      "nqf": 7,
+      "credits": 360,
+      "page": 32,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=32"
+    },
+    {
+      "id": 62151,
+      "name": "Bachelor of Public Administration",
+      "nqf": 7,
+      "credits": 360,
+      "page": 33,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=33"
+    },
+    {
+      "id": 124776,
+      "name": "Bachelor of Science in Information Technology",
+      "nqf": 7,
+      "credits": 360,
+      "page": 34,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=34"
+    },
+    {
+      "id": 110219,
+      "name": "Bachelor of Commerce in Accounting",
+      "nqf": 7,
+      "credits": 360,
+      "page": 35,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=35"
+    },
+    {
+      "id": 117955,
+      "name": "Bachelor of Commerce in Corporate Communication",
+      "nqf": 7,
+      "credits": 360,
+      "page": 36,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=36"
+    },
+    {
+      "id": 117680,
+      "name": "Bachelor of Commerce in Digital Marketing",
+      "nqf": 7,
+      "credits": 360,
+      "page": 37,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=37"
+    },
+    {
+      "id": 97907,
+      "name": "Bachelor of Commerce in Entrepreneurship",
+      "nqf": 7,
+      "credits": 360,
+      "page": 38,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=38"
+    },
+    {
+      "id": 94677,
+      "name": "Bachelor of Commerce in Financial Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 39,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=39"
+    },
+    {
+      "id": 62129,
+      "name": "Bachelor of Commerce in Human Resource Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 40,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=40"
+    },
+    {
+      "id": 71889,
+      "name": "Bachelor of Commerce in Information and Technology Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 41,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=41"
+    },
+    {
+      "id": 104526,
+      "name": "Bachelor of Commerce in International Business",
+      "nqf": 7,
+      "credits": 360,
+      "page": 42,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=42"
+    },
+    {
+      "id": 96745,
+      "name": "Bachelor of Commerce in Marketing Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 43,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=43"
+    },
+    {
+      "id": 108835,
+      "name": "Bachelor of Commerce in Project Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 44,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=44"
+    },
+    {
+      "id": 97823,
+      "name": "Bachelor of Commerce in Retail Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 45,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=45"
+    },
+    {
+      "id": 124089,
+      "name": "Bachelor of Commerce in Supply Chain and Operations Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 46,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=46"
+    },
+    {
+      "id": 124778,
+      "name": "Bachelor of Commerce in Transportation and Logistics Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 47,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=47"
+    },
+    {
+      "id": 115457,
+      "name": "Bachelor of Commerce in Tourism and Hospitality Management",
+      "nqf": 7,
+      "credits": 360,
+      "page": 48,
+      "level": "Undergraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2025/12/Final-Intake-One-MANCOSA-Undergraduate-Prospectus-2026-New-001.pdf#page=48"
+    },
+    {
+      "id": 94871,
+      "name": "Master of Business Administration",
+      "nqf": 9,
+      "credits": 180,
+      "page": 9,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=9"
+    },
+    {
+      "id": 98825,
+      "name": "Master of Public Administration",
+      "nqf": 9,
+      "credits": 180,
+      "page": 10,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=10"
+    },
+    {
+      "id": 104525,
+      "name": "Master of Commerce",
+      "nqf": 9,
+      "credits": 180,
+      "page": 11,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=11"
+    },
+    {
+      "id": 123424,
+      "name": "Master of Commerce in Human Resource Management",
+      "nqf": 9,
+      "credits": 195,
+      "page": 12,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=12"
+    },
+    {
+      "id": 84947,
+      "name": "Postgraduate Diploma in Business Management",
+      "nqf": 8,
+      "credits": 120,
+      "page": 14,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=14"
+    },
+    {
+      "id": 124833,
+      "name": "Postgraduate Diploma in Cybersecurity",
+      "nqf": 8,
+      "credits": 120,
+      "page": 15,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=15"
+    },
+    {
+      "id": 122231,
+      "name": "Postgraduate Diploma in Digital Business",
+      "nqf": 8,
+      "credits": 120,
+      "page": 16,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=16"
+    },
+    {
+      "id": 124127,
+      "name": "Postgraduate Diploma in Digital Marketing",
+      "nqf": 8,
+      "credits": 120,
+      "page": 17,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=17"
+    },
+    {
+      "id": 122348,
+      "name": "Postgraduate Diploma in Digital Leadership",
+      "nqf": 8,
+      "credits": 120,
+      "page": 18,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=18"
+    },
+    {
+      "id": 110958,
+      "name": "Postgraduate Diploma in Information Technology Management",
+      "nqf": 8,
+      "credits": 120,
+      "page": 19,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=19"
+    },
+    {
+      "id": 103058,
+      "name": "Postgraduate Diploma in Risk Management",
+      "nqf": 8,
+      "credits": 120,
+      "page": 20,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=20"
+    },
+    {
+      "id": 99029,
+      "name": "Postgraduate Diploma in Family Business Management",
+      "nqf": 8,
+      "credits": 120,
+      "page": 21,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=21"
+    },
+    {
+      "id": 62110,
+      "name": "Postgraduate Diploma in Project Management",
+      "nqf": 8,
+      "credits": 120,
+      "page": 22,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=22"
+    },
+    {
+      "id": 119095,
+      "name": "Postgraduate Diploma in Artificial Intelligence",
+      "nqf": 8,
+      "credits": 120,
+      "page": 23,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=23"
+    },
+    {
+      "id": 97881,
+      "name": "Bachelor of Business Administration Honours",
+      "nqf": 8,
+      "credits": 120,
+      "page": 25,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=25"
+    },
+    {
+      "id": 71909,
+      "name": "Bachelor of Commerce Honours in Human Resource Management",
+      "nqf": 8,
+      "credits": 120,
+      "page": 26,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=26"
+    },
+    {
+      "id": 79227,
+      "name": "Bachelor of Commerce Honours in Marketing Management",
+      "nqf": 8,
+      "credits": 120,
+      "page": 27,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=27"
+    },
+    {
+      "id": 99554,
+      "name": "Bachelor of Commerce Honours in Supply Chain Management",
+      "nqf": 8,
+      "credits": 120,
+      "page": 28,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=28"
+    },
+    {
+      "id": 86346,
+      "name": "Bachelor of Public Administration Honours",
+      "nqf": 8,
+      "credits": 120,
+      "page": 29,
+      "level": "Postgraduate",
+      "url": "https://www.mancosa.co.za/wp-content/uploads/2026/04/MANCOSA-Postgrad-Prospectus-2026-LR.pdf#page=29"
+    }
+  ],
+  "modules": {
+    "39e3426f-d8d2-436c-9c4f-5065f6bce26e": {
+      "ids": [
+        71889
+      ],
+      "review": false
+    },
+    "16e767c7-a1eb-4fbe-a6cb-dde90bb4d737": {
+      "ids": [
+        124778
+      ],
+      "review": false
+    },
+    "cb01ad75-36c3-4955-a122-d9d7ecb95107": {
+      "ids": [
+        96746,
+        62116,
+        62151,
+        110219,
+        97907,
+        94677,
+        104526,
+        96745,
+        97823,
+        124089,
+        124778
+      ],
+      "review": true
+    },
+    "bc01f9e9-122a-4daa-b6f4-0835ef3934d4": {
+      "ids": [
+        96746,
+        62116,
+        62151,
+        110219,
+        97907,
+        94677,
+        104526,
+        96745,
+        97823,
+        124089,
+        124778
+      ],
+      "review": false
+    },
+    "a66fe3d7-48c7-4da5-bc86-b5f39e6aa0f5": {
+      "ids": [
+        96746,
+        93709,
+        93812,
+        103103,
+        99384,
+        118318,
+        62116,
+        62151,
+        110219,
+        117955,
+        62129,
+        104526,
+        96745,
+        108835,
+        124089,
+        115457
+      ],
+      "review": false
+    },
+    "f500ec38-00dc-4e1f-81b6-1bd22754b706": {
+      "ids": [
+        96746,
+        93709,
+        93812,
+        103103,
+        99384,
+        118318,
+        62116,
+        62151,
+        110219,
+        117955,
+        62129,
+        104526,
+        96745,
+        108835,
+        124089,
+        115457
+      ],
+      "review": false
+    },
+    "ff29c67e-14f2-439d-80c2-283eb2681902": {
+      "ids": [
+        124089
+      ],
+      "review": false
+    },
+    "c939b698-e7d1-46e6-bb6b-c73d6265a2d0": {
+      "ids": [
+        71889
+      ],
+      "review": false
+    },
+    "973e34d4-fd33-45d7-9cc8-eaea4dd8c837": {
+      "ids": [
+        96746,
+        62116,
+        110219,
+        117955,
+        117680,
+        97907,
+        94677,
+        62129,
+        71889,
+        104526,
+        96745,
+        108835,
+        97823,
+        124778
+      ],
+      "review": false
+    },
+    "34bc14c4-668a-4772-8bc8-f074bceb7fc2": {
+      "ids": [
+        124089
+      ],
+      "review": false
+    },
+    "4f6a4d8b-6f98-464f-862c-9ac35455b2ee": {
+      "ids": [
+        62129
+      ],
+      "review": false
+    },
+    "77067ce2-ec21-47da-8055-a8b1d8b67451": {
+      "ids": [
+        108835
+      ],
+      "review": false
+    },
+    "c950977c-43b7-4413-9dd4-40e36f0e7ede": {
+      "ids": [
+        62151
+      ],
+      "review": false
+    },
+    "fdcb58f9-84b7-4518-83be-9e7d123ab3bc": {
+      "ids": [
+        93708
+      ],
+      "review": false,
+      "credits": 20
+    },
+    "9913c33b-45d6-413c-8cb3-77ad03577ebf": {
+      "ids": [
+        124089
+      ],
+      "review": false
+    },
+    "e06b152e-d008-4505-9a3e-7c82e168bb49": {
+      "ids": [
+        62116,
+        62151,
+        110219,
+        97907,
+        94677,
+        62129,
+        71889,
+        104526,
+        96745,
+        108835,
+        97823,
+        124089,
+        124778
+      ],
+      "review": false,
+      "credits": 15
+    },
+    "dbe14f12-f2d4-45e8-91fb-254ca9e47fd0": {
+      "ids": [
+        124089
+      ],
+      "review": false
+    },
+    "d6003b41-1739-43e8-b099-7146419ef6f4": {
+      "ids": [
+        108835
+      ],
+      "review": false
+    }
+  },
+  "guides": {
+    "39608663-dfa5-405d-a10b-73b83f259c6d": {
+      "title": "Advanced Managerial Accounting",
+      "school": "REGENT",
+      "level": "Undergraduate",
+      "ids": [],
+      "programme": "Advanced Diploma in Financial Management",
+      "edition": "2026"
+    },
+    "4cde05e1-2d3b-4ce2-b852-5dfc02778eb8": {
+      "title": "Government Planning and Strategy",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        121047
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "81fa83a1-0988-44a9-9a3d-3d26f137f680": {
+      "title": "Advanced Project Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        84947,
+        110958
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "fec3d8b7-1ac6-4983-a291-ba1359f6ee69": {
+      "title": "Computer Literacy",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "ed393de5-c302-4f72-8265-5dfa50492326": {
+      "title": "Digital Pedagogies for Teachers",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "70b2513f-b5f7-43fe-b34e-56695f9157fe": {
+      "title": "Education Studies 3 – Curriculum, Pedagogy and Assessment",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "2701d163-d160-4b19-a0cb-9fc70efd750e": {
+      "title": "Education Studies 5 – Sociology of Education",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "b73fe7a8-fda2-452d-8578-6cd5dbe074a1": {
+      "title": "Fundamental Mathematics",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "5d21ae86-e404-4acc-8297-1ba2cdd05dbc": {
+      "title": "Research in Education",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "09cb57d6-b357-40a6-8348-99301f2763e4": {
+      "title": "Business Process Management 101",
+      "level": "Undergraduate",
+      "ids": [],
+      "programme": "Bachelor of Business Administration",
+      "edition": "2021"
+    },
+    "5c6e21d2-6bf0-4052-af83-b0fcd83c0725": {
+      "title": "Taxation for Corporate Activities",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        110219
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2026"
+    },
+    "01097f20-fa95-4f5e-9ba6-b5839ebae9bc": {
+      "title": "Management Accounting for Decision Making",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        110219
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "02d3abd9-f754-4800-831d-17ca4fd7678f": {
+      "title": "Social Media Marketing",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        117680
+      ],
+      "nqf": "5",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "5edcb87e-399d-40aa-b439-2df7f6eefb0a": {
+      "title": "Principles of Software Engineering",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        71889
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "0e745fc5-09b5-4ad8-9d00-8ffef1ef9be4": {
+      "title": "Fundamentals of Organisational Behaviour",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        108835
+      ],
+      "nqf": "6",
+      "edition": "2024"
+    },
+    "d3ea6494-5a69-4807-a836-b99bd5ace5a8": {
+      "title": "Project Information Management",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        108835
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "535a7521-c064-4c27-9d90-0efda2aadc79": {
+      "title": "Modern Perspectives of Purchasing Management",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "credits": "15",
+      "programme": "Bachelor of Commerce in Supply Chain Management",
+      "edition": "2025"
+    },
+    "e161772c-aa77-4530-aef9-9c8cbb7cb17c": {
+      "title": "Global Communication",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        117955
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2023"
+    },
+    "00bb912c-d76f-475c-b5dc-93313fd0e709": {
+      "title": "Business Communication 101",
+      "level": "Undergraduate",
+      "ids": [],
+      "edition": "2021"
+    },
+    "37c3a97b-b3ec-4dbe-a724-afe32fcffa41": {
+      "title": "Business Management 2",
+      "level": "Undergraduate",
+      "ids": [],
+      "edition": "2022"
+    },
+    "297f6a9f-3465-4fe1-bcee-8e5edab11836": {
+      "title": "Commercial Law 201",
+      "level": "Undergraduate",
+      "ids": [],
+      "edition": "2021"
+    },
+    "4acea99c-f82a-42a5-a6ad-bc9e3efc04dc": {
+      "title": "Ethics and Corporate Governance",
+      "school": "REGENT",
+      "level": "Undergraduate",
+      "ids": [],
+      "edition": "2026"
+    },
+    "fbd2781a-fbd8-44a7-bcbd-1021a93c0e05": {
+      "title": "Project Management",
+      "school": "REGENT",
+      "level": "Undergraduate",
+      "ids": [],
+      "edition": "2018"
+    },
+    "111107e8-57b3-43d0-8c81-3aa1b10bf564": {
+      "title": "Supply Chain Management 2",
+      "school": "REGENT",
+      "level": "Undergraduate",
+      "ids": [],
+      "edition": "2022"
+    },
+    "ea14fc6f-83f6-40b5-ac8c-5379b326b66a": {
+      "title": "Assessment Trends in Mathematics Education",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [],
+      "nqf": "8",
+      "programme": "Bachelor of Education Honours in Mathematics Education",
+      "edition": "2024"
+    },
+    "bcea795e-3552-4961-b2db-e4f279c45231": {
+      "title": "Policy and Public Service Delivery",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        62151
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "b6508972-6408-4407-bf6a-a4a809c911cf": {
+      "title": "Public Sector Reform",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        62151
+      ],
+      "nqf": "7",
+      "edition": "2024"
+    },
+    "bb89cf0d-25f0-4b00-956d-f659066e5687": {
+      "title": "Leadership in the Public Sector",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        86346
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "bef8dd67-5ed6-41a5-956f-ef3772617cee": {
+      "title": "Planning and Policy Analysis in the Public Sector",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        86346
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2026"
+    },
+    "9f18d314-834a-4045-91e1-790221cb2a7d": {
+      "title": "Theory and Science of Public Administration",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        86346
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "826f9431-3ec7-40c1-b950-d6452803a46a": {
+      "title": "Business Environment and Ethics",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        62116,
+        117955,
+        96745
+      ],
+      "nqf": "7",
+      "edition": "2025"
+    },
+    "dcdbbcce-3969-43b7-beef-7764f2189663": {
+      "title": "Capstone Project",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        71889
+      ],
+      "edition": "2026"
+    },
+    "8c12eee8-1ecf-4fc5-a09a-633bb6c73f73": {
+      "title": "Home Language and Literacy Teaching 3 – Setswana",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "4",
+      "edition": "2020"
+    },
+    "5bb04f0f-2d91-4cd1-b841-408ebede5e99": {
+      "title": "Home Language and Literacy Teaching 3 – Setswana",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "4",
+      "edition": "2020"
+    },
+    "7e781480-6219-4dc6-bb4e-db8ad319e928": {
+      "title": "Computational Intelligence",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        119095
+      ],
+      "nqf": "8",
+      "credits": "20",
+      "edition": "2026"
+    },
+    "f2692723-c9b2-4c58-a51b-827104a787b2": {
+      "title": "Assessment in the Early Years",
+      "school": "SANTS",
+      "level": "Higher Certificate",
+      "ids": [],
+      "nqf": "5",
+      "edition": "2025"
+    },
+    "04117f67-958c-4343-ae75-31db823dca35": {
+      "title": "Creativity in the Early Years",
+      "school": "SANTS",
+      "level": "Higher Certificate",
+      "ids": [],
+      "nqf": "5",
+      "edition": "2025"
+    },
+    "241a6afe-d657-4934-a587-dbfb9e338e3d": {
+      "title": "Education Studies in the Early Years 2",
+      "school": "SANTS",
+      "level": "Higher Certificate",
+      "ids": [],
+      "nqf": "5",
+      "edition": "2025"
+    },
+    "c6f1bb98-fc9d-4bdc-a8a4-6f4aed4065dd": {
+      "title": "Knowledge and Understanding of the World",
+      "school": "SANTS",
+      "level": "Higher Certificate",
+      "ids": [],
+      "nqf": "5",
+      "edition": "2025"
+    },
+    "0267909f-d787-42d0-9389-7abf56fd9d49": {
+      "title": "Exploring Mathematics in the Early Years",
+      "school": "SANTS",
+      "level": "Higher Certificate",
+      "ids": [],
+      "nqf": "5",
+      "edition": "2025"
+    },
+    "ada00846-fa70-4a6a-8b83-7e66182e7096": {
+      "title": "Becoming an Early Years Professional",
+      "school": "SANTS",
+      "level": "Higher Certificate",
+      "ids": [],
+      "nqf": "5",
+      "edition": "2025"
+    },
+    "2a4fb210-0406-4763-98c6-cdc41c9734df": {
+      "title": "Economics II",
+      "school": "STADIO",
+      "level": "Unclassified",
+      "ids": []
+    },
+    "4168e4f7-af37-4480-8270-a247a0c8bc4b": {
+      "title": "English First Additional Language and Literacy Teaching 2",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "credits": "12",
+      "edition": "2020"
+    },
+    "64e17ca9-64b2-4b2d-ab38-3cc1a7bac395": {
+      "title": "Home Language and Literacy Teaching – isiZulu",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "4",
+      "edition": "2020"
+    },
+    "49dd4f6d-0755-4abf-a59b-4dd430892c9c": {
+      "title": "Home Language and Literacy Teaching – isiZulu",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "4",
+      "edition": "2020"
+    },
+    "62a13e1b-3e1f-4e20-9606-a0233e247da0": {
+      "title": "Introduction to the Language and Literacy Landscape",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "0cc88499-3205-4bd0-bf87-6f801136b3f6": {
+      "title": "Life Skills Teaching 2 – Physical Education",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "credits": "12",
+      "edition": "2020"
+    },
+    "674528c2-76ff-48c8-be8d-d322e17f9193": {
+      "title": "Life Skills Teaching 3 – Creative Arts",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "credits": "12",
+      "edition": "2020"
+    },
+    "af6f5535-0921-4a8e-a41d-cae92216c4a3": {
+      "title": "Mathematics Teaching in the Foundation Phase 2",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "54242f1f-c7d4-4eb3-83a1-bde6336e6bfc": {
+      "title": "Mathematics Teaching in the Foundation Phase 3",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "a6911fca-512f-46e1-bf3e-83a200fec1ff": {
+      "title": "Mathematics Teaching in the Foundation Phase 3",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "edition": "2020"
+    },
+    "440fb357-4c4f-49d4-8380-bc68a5e9a895": {
+      "title": "Professional Studies 1 – The Teacher and the Child Friendly Environment",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "6",
+      "credits": "12",
+      "edition": "2020"
+    },
+    "76888476-f0d8-4064-8366-64a40ab0536f": {
+      "title": "Professional Studies 4 – Teacher Identity and the Profession",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "credits": "14",
+      "edition": "2020"
+    },
+    "2e76bf5c-e373-44ea-a3b3-df72f60a2407": {
+      "title": "Advanced Project Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        84947,
+        110958
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "20cf7f29-19b0-4be3-86e2-a817bd711e68": {
+      "title": "Business Communication",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        118279,
+        93812,
+        103103
+      ],
+      "nqf": "5",
+      "credits": "20",
+      "edition": "2026"
+    },
+    "d2a7b77c-6ce7-429a-b5ef-4680e68e365d": {
+      "title": "Business Law",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        110219,
+        117680,
+        97907,
+        94677,
+        104526,
+        96745,
+        108835,
+        97823
+      ],
+      "nqf": "6",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "93d23501-45c6-499d-b41c-f0f9491405ae": {
+      "title": "Marketing Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        84947,
+        97881
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "70a9b50c-04ac-4e3f-bd64-0d1f28fa57ef": {
+      "title": "Microeconomic Essentials",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        62116,
+        62151,
+        110219,
+        97907,
+        94677,
+        62129,
+        71889,
+        104526,
+        96745,
+        108835,
+        97823
+      ],
+      "nqf": "5",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "fc81ebeb-9519-4789-9266-17c76b11520c": {
+      "title": "Strategic Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        84947,
+        110958,
+        103058
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "3a220265-ab07-4f10-b61b-17ddb04abf8e": {
+      "title": "Strategic Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        84947,
+        110958,
+        103058
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "8fd9337e-802f-4211-a7c7-0c8930b0d6d7": {
+      "title": "Strategic Supply Chain Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        110958,
+        99554
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "0cb77f5d-d99f-4b21-9577-87f9a4ad614c": {
+      "title": "Information Systems",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        96712,
+        62116,
+        71889,
+        96745
+      ],
+      "nqf": "6",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "13d6df65-7ef0-479d-add2-4786b8e9ddf1": {
+      "title": "Organisational Diversity",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        62116,
+        117955,
+        96745
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "8bb9e8d4-aea0-4cf9-a3d3-405b4bd94ece": {
+      "title": "Applied Events Management",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        104528
+      ],
+      "nqf": "5",
+      "credits": "20",
+      "edition": "2025"
+    },
+    "4e6c4118-ef4e-487c-bfc5-42a2e9e90cb9": {
+      "title": "Marketing and Communication in Events Management",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        104528
+      ],
+      "nqf": "5",
+      "credits": "20",
+      "edition": "2025"
+    },
+    "ac2a72ec-591c-47e5-91e1-41bf8c162a29": {
+      "title": "Introduction to Programming",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        93709
+      ],
+      "nqf": "5",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "dde1cb7c-30ef-418c-9001-62295294232a": {
+      "title": "Project Risk Management",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        97198
+      ],
+      "nqf": "5",
+      "edition": "2025"
+    },
+    "e2158bb5-7a9f-4d41-844a-b4b04354ea60": {
+      "title": "Public Administration",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        93812
+      ],
+      "nqf": "5",
+      "credits": "20",
+      "edition": "2024"
+    },
+    "29f2051c-9f03-4dda-b283-04fe0afeeecf": {
+      "title": "Public Finance",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        93812
+      ],
+      "nqf": "5",
+      "credits": "20",
+      "edition": "2025"
+    },
+    "c7859a95-52d4-4e04-8f42-7d9e5e8ceb2e": {
+      "title": "Civil Litigation Process",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        117726
+      ],
+      "nqf": "5",
+      "credits": "20",
+      "edition": "2025"
+    },
+    "82442440-10e3-4776-a5af-ba9c8f303945": {
+      "title": "Introduction to Purchasing Management",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        93708
+      ],
+      "nqf": "5",
+      "credits": "20",
+      "edition": "2025"
+    },
+    "7ba155c1-fa4c-4512-b983-23fe9d9e5aa0": {
+      "title": "Logistics and Material Handling",
+      "school": "MANCOSA",
+      "level": "Higher Certificate",
+      "ids": [
+        93708
+      ],
+      "nqf": "5",
+      "credits": "20",
+      "edition": "2025"
+    },
+    "68a79a35-6ce8-4047-ad1f-4bf8cb2f63af": {
+      "title": "Introduction to Law",
+      "school": "STADIO",
+      "level": "Unclassified",
+      "ids": []
+    },
+    "4092c0a8-7687-4f67-aa86-47ac329210b8": {
+      "title": "Leadership in the Safety and Security Environment V",
+      "school": "STADIO",
+      "level": "Unclassified",
+      "ids": []
+    },
+    "df4aaedd-2903-4f17-b899-09524c451efb": {
+      "title": "Management (MAND152)",
+      "school": "STADIO",
+      "level": "Unclassified",
+      "ids": [],
+      "nqf": "5"
+    },
+    "8fd7d4da-d7ab-4331-9f36-1edfde25032a": {
+      "title": "Accounting and Financial Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        84947,
+        99029,
+        97881
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "3e83063d-9d31-4fe9-8f8f-1f91df504e8d": {
+      "title": "Human Resource Development",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        94871,
+        84947
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "c594d06b-adb6-40aa-91d8-a1eced66d10e": {
+      "title": "Operations Management for Sustainability",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "410f21ce-93f3-4905-81ba-3a5f2c77f104": {
+      "title": "Information Management",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        104763,
+        97907,
+        97823,
+        115457
+      ],
+      "nqf": "7",
+      "edition": "2024"
+    },
+    "da3c68b1-42c8-4ddb-9dee-a6c914351052": {
+      "title": "Project Applied Technology",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        62110
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "bcfcc2dc-cfbe-42fd-bc53-f5909f7b0eb2": {
+      "title": "Project Quality Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        62110
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "ef5ebab4-afe3-4441-b390-bab5b0d12f36": {
+      "title": "Project Stakeholder and Communications Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        62110
+      ],
+      "nqf": "8",
+      "edition": "2023"
+    },
+    "bab23c29-e94b-4d98-8725-ce9d79fa35a9": {
+      "title": "Risk Modelling",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        103058
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "190357e4-05a4-465c-98c6-66dc9fed5059": {
+      "title": "Multi Agent Systems",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        119095
+      ],
+      "nqf": "8",
+      "credits": "20",
+      "edition": "2026"
+    },
+    "1359e478-614e-4bf4-bc81-7f593ef60bf4": {
+      "title": "Economics",
+      "school": "REGENT",
+      "level": "Postgraduate",
+      "ids": [],
+      "edition": "2026"
+    },
+    "8ceb2932-9d90-4e74-bf65-0c9b212c5911": {
+      "title": "People and Change Management",
+      "school": "STADIO",
+      "level": "Unclassified",
+      "ids": []
+    },
+    "fcf4f19c-008b-421d-bfe9-84c225b95403": {
+      "title": "Operations and Innovation Management",
+      "level": "Postgraduate",
+      "ids": [],
+      "edition": "2021"
+    },
+    "53b4d401-c321-418a-9ed9-e1cd33c1e223": {
+      "title": "Project Applied Technology",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        62110
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "73c6b40d-00b0-4a59-816c-3ed37f0a228b": {
+      "title": "Project Financial Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        62110
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "f1d59d60-daff-4f2e-a790-02b59efe5121": {
+      "title": "Project Resource and Procurement Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        62110
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "13caa3e6-b9a9-43cf-9679-2ea0bbff4353": {
+      "title": "Corporate Governance Ethics and Risk",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        103058
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "0ae8cc4a-d3d3-440c-84ed-2d80bc3ff97d": {
+      "title": "Introduction to Risk Management",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        103058
+      ],
+      "nqf": "8",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "cd87aa4f-4f10-48fc-9e4e-12ba75468b0c": {
+      "title": "Risk Management Framework and Measuring",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        103058
+      ],
+      "nqf": "8",
+      "edition": "2025"
+    },
+    "002dd9d0-315d-4de0-890d-19693a8ed377": {
+      "title": "Public Sector Management",
+      "school": "STADIO",
+      "level": "Unclassified",
+      "ids": []
+    },
+    "f9a641d2-0fd9-4cf6-b5f7-803fe1ec9058": {
+      "title": "Project Management I",
+      "school": "STADIO",
+      "level": "Unclassified",
+      "ids": []
+    },
+    "5f2409cf-621a-43d0-89d7-05b503bf9ab9": {
+      "title": "Programming",
+      "school": "MANCOSA",
+      "level": "Postgraduate",
+      "ids": [
+        119095
+      ],
+      "nqf": "8",
+      "credits": "20",
+      "edition": "2026"
+    },
+    "8fa09f0a-6bee-4f0c-95cd-e23fefb0e902": {
+      "title": "Project Management",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        104763,
+        62116
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2024"
+    },
+    "c06bcbd8-b65f-45eb-8e01-e4ac41aa8a4e": {
+      "title": "Home Language and Literacy Learning in Grade R 1 – isiZulu",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "6",
+      "edition": "2020"
+    },
+    "759db871-2388-4984-befe-8584eb169bb1": {
+      "title": "Life Skills in Grade R 1",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "6",
+      "credits": "16",
+      "edition": "2020"
+    },
+    "b6f73ace-3354-4f29-aa63-752aeffbc4a1": {
+      "title": "Mathematics Learning in Grade R 1",
+      "school": "SANTS",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "6",
+      "credits": "16",
+      "edition": "2020"
+    },
+    "954c117e-7e5c-4265-8434-eeba0fdf50dd": {
+      "title": "Strategic Management Practices",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [
+        62116,
+        96745
+      ],
+      "nqf": "7",
+      "credits": "15",
+      "edition": "2025"
+    },
+    "2d98dc7f-b406-4545-8b3d-f478d9d92133": {
+      "title": "Financial Statement Analysis and Reporting Standards",
+      "school": "MANCOSA",
+      "level": "Undergraduate",
+      "ids": [],
+      "nqf": "6",
+      "credits": "15",
+      "edition": "2026"
+    }
+  }
+}
