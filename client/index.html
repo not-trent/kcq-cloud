@@ -2,6 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Supabase's existing Site URL is the original KCQ deployment alias.
+      // Hand the fragment to the fixed owner origin before loading any app code.
+      if (location.origin === 'https://kcq-cloud-not-tr3nt.vercel.app' && location.pathname === '/') {
+        const callback = new URLSearchParams(location.hash.slice(1));
+        if (callback.has('access_token') && callback.has('refresh_token') &&
+            ['magiclink', 'signup', 'email'].includes(callback.get('type'))) {
+          location.replace('https://kcq-owner.vercel.app/' + location.hash);
+        }
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f4f7f6" />
     <meta name="description" content="Study guides, questions and photos organized by qualification, year and module." />
