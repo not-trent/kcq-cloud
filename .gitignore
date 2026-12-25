@@ -19,7 +19,7 @@ fix-duplicate.ps1
 progress.json
 .env*
 
-soundcatch/TEST/
+/soundcatch/
 
 # Local build artifacts
 extension/*.zip
