@@ -6,6 +6,7 @@ import { qualifications, programmes, matchesModule, matchesLevel, moduleInfo, sc
 import { GuideLibrary } from './LibraryAccess';
 import { supabase, supabaseConfigError } from './lib/supabaseClient';
 import { suggestAnswer } from './lib/guess';
+import { applyTheme } from './lib/theme';
 import './kcq.css';
 
 const imageExtensions = new Set(['.avif', '.bmp', '.gif', '.heic', '.jpeg', '.jpg', '.png', '.tif', '.tiff', '.webp']);
@@ -121,7 +122,7 @@ function MainApp() {
   const activePhoto = activePhotoIndex >= 0 ? filteredPhotos[activePhotoIndex] : null;
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+    applyTheme(theme);
     localStorage.setItem('kcq-theme', theme);
   }, [theme]);
 
