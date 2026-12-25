@@ -468,8 +468,8 @@ function MainApp() {
 
                         <span className="trust" data-trust={item.trust}>{item.trust}</span>
                         <p className="question-text">{item.question}</p>
-                        {item.trust === 'Disputed' ? <p className="question-unconfirmed">Conflicting reviews · Marked correct: {item.confirmed.join(' / ')}{item.wrong.length ? ' · Marked wrong: ' + item.wrong.join(' / ') : ''}</p> : item.answer
-                          ? <p className="question-answer">{item.trust === 'Unknown' ? 'Saved answer (origin unknown)' : 'Answer'}: {item.answer}</p>
+                        {item.trust === 'Disputed' ? <p className="question-unconfirmed">Conflicting reviews · Marked correct: {item.confirmed.join(' / ') || item.answer}{item.wrong.length ? ' · Marked wrong: ' + item.wrong.join(' / ') : ''}</p> : item.answer
+                          ? <p className="question-answer">{item.trust === 'Unknown' ? 'Saved answer (source unrecorded)' : 'Answer'}: {item.answer}{item.evidence && <small className="answer-evidence">{item.evidence}</small>}</p>
                           : <p className="question-unconfirmed">Answer not confirmed yet{item.wrong.length ? ` — not: ${item.wrong.join(' / ')}` : ''}</p>}
                         {!item.answer && item.trust !== 'Disputed' && item.wrong.length > 0 && (() => {
                           const guess = suggestAnswer(item);

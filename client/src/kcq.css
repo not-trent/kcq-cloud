@@ -336,3 +336,5 @@ h1 { margin: 0; color: #1f2b2b; font-family: 'Space Grotesk', 'Segoe UI', sans-s
 .guide-record summary, .guide-panel summary { cursor:pointer; }
 .guide-record details, .guide-module-links { margin-top:8px; }
 .guide-module-links { display:flex; flex-wrap:wrap; gap:8px; }
+
+.answer-evidence { display:block; margin-top:4px; }

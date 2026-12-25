@@ -44,15 +44,36 @@ function mapSavedQuestion(row) {
   const wrong = strings(data?.wrong);
   const confirmed = strings(data?.confirmed);
   const norm = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const disputed = confirmed.length > 1 || confirmed.some((a) => wrong.some((w) => norm(w) === norm(a)));
-  const trust = disputed ? 'Disputed' : confirmed.length && confirmed[0] === row.answer ? 'Verified'
-    : data?.inferred && row.answer ? 'Inferred' : 'Unknown';
+  const answer = norm(row.answer || '');
+  const wrongKeys = new Set(wrong.map(norm).filter(Boolean));
+  const optionKeys = [...new Set(strings(row.options).map(norm).filter(Boolean))];
+  const legacy = row.uploaded_by === 'Moodle helper' && row.status === 'correct' &&
+    Array.isArray(data?.wrong) && data.confirmed === undefined && data.inferred === undefined &&
+    answer && optionKeys.includes(answer);
+  const remaining = optionKeys.filter(option => !wrongKeys.has(option));
+  const legacyVerified = legacy && wrong.length === 0;
+  const legacyInferred = legacy && optionKeys.length >= 3 && remaining.length === 1 && remaining[0] === answer;
+  const disputed = confirmed.length > 1 || confirmed.some(a => wrongKeys.has(norm(a))) ||
+    (answer && wrongKeys.has(answer));
+  let trust = 'Unknown';
+  let evidence = '';
+  if (disputed) trust = 'Disputed';
+  else if (legacyVerified || (answer && confirmed.some(a => norm(a) === answer))) {
+    trust = 'Verified';
+    evidence = 'Marked correct in Moodle';
+  } else if (legacyInferred || (data?.inferred && answer)) {
+    trust = 'Inferred';
+    evidence = 'One option remained after elimination';
+  } else if (legacy) {
+    trust = 'Recorded correct';
+    evidence = 'The original import did not record how this answer was confirmed';
+  }
   return {
     id: row.id,
     question: row.question,
     answer: row.answer,
     options: row.options || [],
-    wrong, confirmed, trust,
+    wrong, confirmed, trust, evidence,
     createdAt: row.created_at,
   };
 }
