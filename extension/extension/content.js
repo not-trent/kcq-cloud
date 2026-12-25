@@ -29,60 +29,147 @@ function parseScore(que) {
   return null;
 }
 
-function parseQuestions() {
-  return [...document.querySelectorAll('.que.multichoice')].map((que) => {
+function parseQuestions(doc) {
+  return [...doc.querySelectorAll('.que.multichoice')].map((que) => {
     const question = questionText(que.querySelector('.qtext'));
     const options = [...que.querySelectorAll('.answer > div')].map(parseOption).filter((o) => o.text);
-    if (!question || !options.length) return null;
+    if (!question || options.length < 2) return null;
+    const answerText = textOf(que.querySelector('.rightanswer')).match(/^The correct answer is\s*:\s*(.+)$/i)?.[1];
+    const correctAnswer = answerText ? options.find(o => o.text.toLowerCase() === answerText.toLowerCase())?.text : undefined;
     return {
       question,
       options: options.map((o) => o.text),
       picked: options.filter((o) => o.checked).map((o) => o.text),
       score: parseScore(que),
+      correctAnswer,
     };
   }).filter(Boolean);
 }
 
-function detectModuleName() {
-  const heading = document.querySelector('.page-header-headings h1, #page-header h1, h1');
-  return textOf(heading) || document.title.split(':')[0].trim();
+function detectCourseName() {
+  const links = [...document.querySelectorAll('#page-navbar a[href*="/course/view.php"], .breadcrumb a[href*="/course/view.php"], #page-header a[href*="/course/view.php"]')];
+  const courses = [...new Set(links.map(textOf).filter(Boolean))];
+  if (courses.length === 1) return courses[0];
+  const heading = textOf(document.querySelector('.page-header-headings h1, #page-header h1, h1'));
+  return /\b(?:Jan|Jul)\d{2}\s+Y\d+\s+S\d+$/i.test(heading) ? heading : '';
 }
 
-function addButton() {
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;font:14px system-ui,sans-serif;display:grid;gap:6px;justify-items:start';
-  const status = document.createElement('div');
-  status.style.cssText = 'background:#111827;color:#fff;padding:6px 10px;border-radius:6px;max-width:320px;display:none';
-  const button = document.createElement('button');
-  button.textContent = 'Save to KCQ Cloud';
-  button.style.cssText = 'background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font:inherit';
-  box.append(status, button);
-  document.body.append(box);
+function reviewPages(doc, current) {
+  return [...doc.querySelectorAll('a[href]')].map(link => {
+    try { return new URL(link.getAttribute('href'), current); } catch { return null; }
+  }).filter(url => url && url.origin === current.origin && url.pathname === current.pathname &&
+    url.searchParams.get('attempt') === current.searchParams.get('attempt') &&
+    (url.searchParams.get('showall') === '1' || url.searchParams.has('page')));
+}
 
-  const say = (text) => { status.textContent = text; status.style.display = 'block'; };
+async function getReview() {
+  const current = new URL(location.href);
+  const pages = reviewPages(document, current);
+  const paged = current.searchParams.get('showall') !== '1' && pages.some(url =>
+    url.searchParams.get('showall') === '1' ||
+    (url.searchParams.get('page') || '0') !== (current.searchParams.get('page') || '0'));
+  if (!paged) return document;
 
-  button.addEventListener('click', () => {
-    const items = parseQuestions();
-    if (!items.length) { say('No multiple-choice questions found on this page.'); return; }
+  const full = pages.find(url => url.searchParams.get('showall') === '1') || new URL(current);
+  full.searchParams.delete('page');
+  full.searchParams.set('showall', '1');
+  const response = await fetch(full.href, { credentials: 'same-origin', redirect: 'error', signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error('The full Moodle review could not be loaded.');
+  const review = new DOMParser().parseFromString(await response.text(), 'text/html');
+  const count = review.querySelectorAll('.que').length;
+  const visibleCount = document.querySelectorAll('.que').length;
+  const expected = document.querySelectorAll('#mod_quiz_navblock .qnbutton, .qn_buttons .qnbutton').length;
+  if (count <= visibleCount || (expected && count < expected)) {
+    throw new Error('Moodle did not return the full review. Open “Show all questions on one page” and retry.');
+  }
+  return review;
+}
 
-    const moduleName = window.prompt(`Save ${items.length} question(s) to which module?`, detectModuleName());
-    if (!moduleName?.trim()) return;
-
-    button.disabled = true;
-    say('Saving...');
-    const giveUp = setTimeout(() => {
-      button.disabled = false;
-      say('No response from the extension. Reload the extension and this page, then try again.');
-    }, 30000);
-    chrome.runtime.sendMessage({ type: 'save', moduleName: moduleName.trim(), items }, (response) => {
-      clearTimeout(giveUp);
-      button.disabled = false;
-      if (!response?.ok) { say(`Failed: ${response?.error || chrome.runtime.lastError?.message}`); return; }
-      const paged = document.querySelector('a[href*="showall=1"]') ? ' This page is only part of the quiz; use "Show all questions on one page" and save again.' : '';
-      say(`Saved to "${response.moduleName}": ${response.added} new, ${response.updated} updated.${paged}`);
-    });
+function reviewIsFinished() {
+  return ![...document.querySelectorAll('.quizreviewsummary tr')].some(row => {
+    const label = textOf(row.querySelector('th')).toLowerCase();
+    const state = textOf(row.querySelector('td')).toLowerCase();
+    return label === 'state' && /^(in progress|overdue|never submitted|not finished)$/.test(state);
   });
 }
+
+function autoSaveReview() {
+  const current = new URL(location.href);
+  if (!current.searchParams.get('attempt') || !reviewIsFinished()) return;
+  if (!document.querySelector('.que.multichoice')) {
+    if (!reviewPages(document, current).some(url => url.href !== current.href)) return;
+  }
+  const host = document.createElement('div');
+  host.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;max-width:min(380px,calc(100vw - 80px));font:14px system-ui,sans-serif';
+  const status = document.createElement('div');
+  status.setAttribute('role', 'status');
+  status.style.cssText = 'background:#111827;color:#fff;padding:10px 12px;border-radius:8px;box-shadow:0 3px 12px #0004';
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.style.cssText = 'margin-top:6px;background:#fff;color:#111827;padding:6px 10px;border:1px solid #9ca3af;border-radius:6px;cursor:pointer';
+  retry.hidden = true;
+  host.append(status, retry);
+  document.body.append(host);
+
+  const moduleName = detectCourseName();
+  let destination = moduleName;
+  let running = false;
+  let needsModule = !moduleName;
+  let hide;
+
+  async function save(name) {
+    if (running) return;
+    if (!name) {
+      status.textContent = 'KCQ could not identify the Moodle module.';
+      retry.textContent = 'Choose module';
+      retry.hidden = false;
+      return;
+    }
+    destination = name;
+    running = true;
+    retry.hidden = true;
+    clearTimeout(hide);
+    status.textContent = 'KCQ is saving the completed review…';
+    try {
+      const page = await getReview();
+      const questions = parseQuestions(page);
+      const items = questions.filter(item =>
+        item.correctAnswer || (item.picked.length && ['correct', 'wrong'].includes(item.score)));
+      if (!items.length) {
+        status.textContent = 'No graded multiple-choice answers are visible to save.';
+        hide = setTimeout(() => host.remove(), 6500);
+        return;
+      }
+      const result = await new Promise((resolve, reject) => {
+        chrome.runtime.sendMessage({ type: 'save', moduleName: name, items }, response => {
+          const message = chrome.runtime.lastError?.message;
+          if (message) reject(new Error(message));
+          else if (!response?.ok) {
+            needsModule = response?.code === 'ambiguous_module';
+            reject(new Error(response?.error || 'No response from KCQ.'));
+          } else resolve(response);
+        });
+      });
+      status.textContent = 'KCQ saved ' + items.length + ' reviewed ' + (items.length === 1 ? 'question' : 'questions') +
+        ' to ' + result.moduleName + ' · ' + result.added + ' new, ' + result.updated + ' updated, ' +
+        (result.unchanged || 0) + ' already up to date.';
+      hide = setTimeout(() => host.remove(), 7500);
+    } catch (error) {
+      status.textContent = 'KCQ could not save this review. ' + error.message;
+      retry.textContent = needsModule ? 'Choose module' : 'Retry';
+      retry.hidden = false;
+    } finally {
+      running = false;
+    }
+  }
+
+  retry.addEventListener('click', () => {
+    const name = needsModule ? window.prompt('Enter the full KCQ module name.', destination)?.trim() : destination;
+    if (name) save(name);
+  });
+  save(moduleName);
+}
+
 
 function addLookupBubble() {
   const host = document.createElement('div');
@@ -166,5 +253,5 @@ function addLookupBubble() {
   });
 }
 
-if (location.pathname.endsWith('/review.php')) addButton();
+if (location.pathname.endsWith('/mod/quiz/review.php')) autoSaveReview();
 addLookupBubble();

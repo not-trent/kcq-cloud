@@ -85,6 +85,8 @@ const answerer = KCQAI.createAnswerer({
   cacheSet: (aiCache) => chrome.storage.local.set({ aiCache }),
 });
 
+// Serialize review saves from tabs in this browser to keep lookup and insert together.
+let reviewQueue = Promise.resolve();
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type === 'answer') {
     answerer.answer(message).then(sendResponse);
@@ -97,8 +99,9 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return true;
   }
   if (message?.type !== 'save') return false;
-  KCQ.saveQuestions(message.moduleName, message.items)
-    .then((result) => { bankCache = { rows: null, at: 0 }; sendResponse({ ok: true, ...result }); })
-    .catch((error) => sendResponse({ ok: false, error: error.message }));
+  const save = reviewQueue.then(() => KCQ.saveQuestions(message.moduleName, message.items));
+  reviewQueue = save.catch(() => {});
+  save.then((result) => { bankCache = { rows: null, at: 0 }; sendResponse({ ok: true, ...result }); })
+    .catch((error) => sendResponse({ ok: false, error: error.message, code: error.code }));
   return true;
 });

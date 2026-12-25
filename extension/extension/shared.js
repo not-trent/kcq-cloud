@@ -41,6 +41,11 @@ const KCQ = (() => {
     const strings = (values) => Array.isArray(values) ? values.filter((v) => typeof v === 'string') : [];
     const wrong = strings(data?.wrong);
     const confirmed = strings(data?.confirmed);
+    // The older Moodle importer used status=correct for both graded and inferred answers.
+    // With no wrong picks it could only have obtained the stored answer from a correct review.
+    if (data?.confirmed === undefined && data?.inferred === undefined && Array.isArray(data?.wrong) &&
+        wrong.length === 0 && row?.uploaded_by === 'Moodle helper' && row.status === 'correct' &&
+        row.answer && row.options?.some(option => norm(option) === norm(row.answer))) confirmed.push(row.answer);
     const disputed = confirmed.length > 1 || confirmed.some((a) => wrong.some((w) => norm(w) === norm(a)));
     const trust = disputed ? 'Disputed'
       : confirmed.length && norm(confirmed[0]) === norm(row?.answer) ? 'Verified'
@@ -56,6 +61,8 @@ const KCQ = (() => {
     };
     if (item.score === 'correct') record(confirmed);
     if (item.score === 'wrong') record(wrong);
+    if (item.correctAnswer && item.options.includes(item.correctAnswer) &&
+        !confirmed.some(value => norm(value) === norm(item.correctAnswer))) confirmed.push(item.correctAnswer);
 
     const wrongKeys = new Set(wrong.map(norm));
     const remaining = item.options.filter((option) => !wrongKeys.has(norm(option)));
@@ -77,15 +84,27 @@ const KCQ = (() => {
     return scope ? row.name + ' [' + scope + ']' : row.name;
   }
 
-  async function findOrCreateModule(name) {
-    if (name.endsWith(']')) {
-      const modules = await api('modules?select=*');
-      const match = modules.find(m => moduleLabel(m).toLowerCase() === name.toLowerCase());
-      if (match) return match;
+  const moduleBase = name => name.replace(/\s+(?:Jan|Jul)\d{2}\s+Y\d+\s+S\d+$/i, '').replace(/\s+\(\d+\s*cr\)$/i, '').trim();
+
+  function chooseModule(matches) {
+    if (matches.length > 1) {
+      throw Object.assign(new Error('Choose the full module name: ' + matches.map(moduleLabel).join(' or ')), { code: 'ambiguous_module' });
     }
-    const found = await api(`modules?select=*&name=ilike.${encodeURIComponent(name.replace(/[%*]/g, ''))}`);
-    if (found.length > 1) throw new Error('Choose a module by typing its full name: ' + found.map(moduleLabel).join(' or '));
-    if (found.length) return found[0];
+    return matches[0];
+  }
+
+  async function findOrCreateModule(name) {
+    const modules = await api('modules?select=id,name,qualification,academic_year');
+    const exact = chooseModule(modules.filter(module =>
+      module.name.toLowerCase() === name.toLowerCase() || moduleLabel(module).toLowerCase() === name.toLowerCase()));
+    if (exact) return exact;
+    if (name === moduleBase(name)) {
+      const base = chooseModule(modules.filter(module => moduleBase(module.name).toLowerCase() === name.toLowerCase()));
+      if (base) return base;
+    }
+    if (!norm(name) || name.endsWith(']')) {
+      throw Object.assign(new Error('Enter a module name from the KCQ library.'), { code: 'ambiguous_module' });
+    }
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'module';
     const [created] = await api('modules', { method: 'POST', body: { name, slug }, headers: { Prefer: 'return=representation' } });
     return created;
@@ -94,7 +113,12 @@ const KCQ = (() => {
   async function saveQuestions(moduleName, items) {
     const module = await findOrCreateModule(moduleName);
     const hashes = await Promise.all(items.map((item) => hashQuestion(item.question)));
-    const existing = await api(`questions?select=id,answer,options,ocr_text,image_hash&module_id=eq.${module.id}&image_hash=in.(${hashes.join(',')})`);
+    const existing = [];
+    const uniqueHashes = [...new Set(hashes)];
+    for (let offset = 0; offset < uniqueHashes.length; offset += 60) {
+      const batch = uniqueHashes.slice(offset, offset + 60);
+      existing.push(...await api(`questions?select=id,question,answer,options,ocr_text,status,uploaded_by,image_hash&image_path=is.null&module_id=eq.${module.id}&image_hash=in.(${batch.join(',')})`));
+    }
     const byHash = new Map(existing.map((row) => [row.image_hash, row]));
 
     // Repeats inside one save collapse into a single row.
@@ -105,18 +129,25 @@ const KCQ = (() => {
 
     const inserts = [];
     const patches = [];
+    let unchanged = 0;
     merged.forEach((data, hash) => {
       const row = byHash.get(hash);
       if (row) {
         const { question, ...review } = data;
-        patches.push(api(`questions?id=eq.${row.id}`, { method: 'PATCH', body: review }));
+        const changed = Object.entries(review).some(([key, value]) =>
+          Array.isArray(value) ? JSON.stringify(value) !== JSON.stringify(row[key]) : value !== row[key]);
+        if (changed) patches.push({ id: row.id, review });
+        else unchanged++;
       }
       else inserts.push({ ...data, module_id: module.id, image_hash: hash });
     });
-    await Promise.all(patches);
+    for (let offset = 0; offset < patches.length; offset += 10) {
+      await Promise.all(patches.slice(offset, offset + 10).map(({ id, review }) =>
+        api(`questions?id=eq.${id}`, { method: 'PATCH', body: review })));
+    }
     const updated = patches.length;
     if (inserts.length) await api('questions', { method: 'POST', body: inserts });
-    return { moduleName: module.name, added: inserts.length, updated };
+    return { moduleName: module.name, added: inserts.length, updated, unchanged };
   }
 
   async function loadAll() {

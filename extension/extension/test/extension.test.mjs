@@ -133,26 +133,105 @@ const html = `<body><h1>Introduction to Business Management Jul26 Y1 S1</h1>
 <div class="r1"><label><input type="radio" checked><span class="answernumber">b. </span>No</label></div></div></div>
 <div class="que shortanswer"><div class="qtext">Ignored</div></div></body>`;
 
-await test('content script parses questions, picks and scores, and sends them', async () => {
-  const dom = new JSDOM(html, { url: 'https://moodle.test/mod/quiz/review.php?attempt=1', runScripts: 'outside-only' });
+const waitFor = async (find) => {
+  for (let attempt = 0; attempt < 80; attempt++) {
+    const result = find();
+    if (result) return result;
+    await new Promise(resolve => setTimeout(resolve, 10));
+  }
+  throw new Error('Expected auto-save status did not appear');
+};
+
+function mockReview(markup, url = 'https://moodle.test/mod/quiz/review.php?attempt=1', { fetchReview, save = KCQ.saveQuestions } = {}) {
+  const dom = new JSDOM(markup, { url, runScripts: 'outside-only' });
   const sent = [];
-  dom.window.chrome = { runtime: { sendMessage: (msg, cb) => { sent.push(msg); cb({ ok: true, moduleName: msg.moduleName, added: 2, updated: 0 }); } } };
-  dom.window.prompt = (_m, def) => def;
+  dom.window.chrome = { runtime: { sendMessage: (msg, callback) => {
+    const payload = JSON.parse(JSON.stringify(msg));
+    sent.push(payload);
+    save(payload.moduleName, payload.items).then(
+      result => callback({ ok: true, ...result }),
+      error => callback({ ok: false, error: error.message, code: error.code })
+    );
+  } } };
+  dom.window.prompt = () => { throw new Error('Automatic save must not prompt for a known module'); };
+  dom.window.fetch = fetchReview;
   dom.window.eval(`${read('shared.js')}\n${read('content.js')}`);
-  const hosts = [...dom.window.document.body.children].filter((el) => el.shadowRoot || el.querySelector('button'));
-  const saveButton = dom.window.document.querySelector('button');
-  assert.equal(saveButton.textContent, 'Save to KCQ Cloud');
-  saveButton.click();
-  assert.equal(sent.length, 1);
-  const { moduleName, items } = JSON.parse(JSON.stringify(sent[0]));
-  assert.equal(moduleName, 'Introduction to Business Management Jul26 Y1 S1');
-  assert.equal(items.length, 2);
-  assert.deepEqual(items[0].options, ['a, c, e', 'c, d, e', 'c, b, d', 'a, b, c']);
-  assert.match(items[0].question, /A company is struggling\. Why\?\s*a\. It neglects/);
-  assert.doesNotMatch(items[0].question, /organisation chart/);
-  assert.deepEqual([items[0].picked, items[0].score], [['a, c, e'], 'correct']);
-  assert.deepEqual([items[1].options, items[1].picked, items[1].score], [['Yes', 'No'], ['No'], 'wrong']);
-  assert.ok(hosts.length >= 1);
+  return { dom, sent, status: () => dom.window.document.querySelector('[role="status"]')?.textContent || '' };
+}
+
+await test('completed review saves picks and grades without a click', async () => {
+  const review = mockReview(html);
+  try {
+    await waitFor(() => review.status().includes('2 new'));
+    assert.equal(review.sent.length, 1);
+    const { moduleName, items } = review.sent[0];
+    assert.equal(moduleName, 'Introduction to Business Management Jul26 Y1 S1');
+    assert.equal(items.length, 2);
+    assert.deepEqual(items[0].options, ['a, c, e', 'c, d, e', 'c, b, d', 'a, b, c']);
+    assert.match(items[0].question, /A company is struggling\. Why\?\s*a\. It neglects/);
+    assert.doesNotMatch(items[0].question, /organisation chart/);
+    assert.deepEqual([items[0].picked, items[0].score], [['a, c, e'], 'correct']);
+    assert.deepEqual([items[1].options, items[1].picked, items[1].score], [['Yes', 'No'], ['No'], 'wrong']);
+  } finally { review.dom.window.close(); }
+});
+
+const course = '<nav id="page-navbar"><a href="/course/view.php?id=20">Business Communication</a></nav><h1>Case study 1</h1>';
+const quizQuestion = (i) => `<div class="que multichoice">
+  <div class="grade">Mark ${i === 10 ? '0' : '1'} out of 1</div>
+  <div class="qtext">Business Communication question ${i}?</div>
+  <div class="answer"><div><label><input type="radio" ${i === 10 ? '' : 'checked'}>Yes</label></div><div><label><input type="radio" ${i === 10 ? 'checked' : ''}>No</label></div></div>
+  ${i === 10 ? '<div class="rightanswer">The correct answer is: Yes</div>' : ''}</div>`;
+const fullQuiz = course + Array.from({length: 10}, (_, i) => quizQuestion(i + 1)).join('');
+
+await test('paginated 10-question mock reviews all pages, reuses the module, and reports exact counts', async () => {
+  const moduleName = 'Business Communication Jul26 Y1 S1';
+  const seed = (i, picked, score) => ({ question: `Business Communication question ${i}?`, options: ['Yes','No'], picked: [picked], score });
+  await KCQ.saveQuestions(moduleName, [seed(1,'Yes','correct'), seed(2,'No','wrong'), seed(3,'Yes','correct')]);
+  let pages = 0;
+  const firstPage = course + quizQuestion(1) + '<a href="review.php?attempt=22&showall=1">Show all questions on one page</a>';
+  const review = mockReview(firstPage, 'https://moodle.test/mod/quiz/review.php?attempt=22', {
+    fetchReview: async url => {
+      assert.equal(url, 'https://moodle.test/mod/quiz/review.php?attempt=22&showall=1');
+      pages++;
+      return { ok: true, text: async () => fullQuiz };
+    }
+  });
+  try {
+    await waitFor(() => review.status().includes('7 new, 1 updated, 2 already up to date'));
+    assert.equal(pages,1);
+    assert.equal(review.sent[0].items.length,10);
+    const module = db.modules.find(m => m.name === moduleName);
+    assert.equal(db.modules.filter(m => m.name.startsWith('Business Communication')).length,1);
+    const records = db.questions.filter(q => q.module_id === module.id);
+    assert.equal(records.length,10);
+    const corrected = records.find(q => q.question.endsWith('10?'));
+    assert.equal(corrected.answer,'Yes');
+    assert.deepEqual(JSON.parse(corrected.ocr_text).wrong,['No']);
+  } finally { review.dom.window.close(); }
+
+  const repeat = mockReview(fullQuiz, 'https://moodle.test/mod/quiz/review.php?attempt=22&showall=1');
+  try {
+    await waitFor(() => repeat.status().includes('0 new, 0 updated, 10 already up to date'));
+    assert.equal(repeat.sent.length,1);
+  } finally { repeat.dom.window.close(); }
+});
+
+await test('an active attempt or ambiguous module never silently uploads to the wrong place', async () => {
+  const active = mockReview(fullQuiz, 'https://moodle.test/mod/quiz/attempt.php?attempt=22');
+  const unfinished = mockReview('<table class="quizreviewsummary"><tr><th>State</th><td>In progress</td></tr></table>'+fullQuiz);
+  try {
+    assert.equal(active.sent.length,0);
+    assert.equal(unfinished.sent.length,0);
+  } finally { active.dom.window.close(); unfinished.dom.window.close(); }
+
+  db.modules.push({id:'bc-jan',name:'Business Communication Jan26 Y1 S2'});
+  const review = mockReview(fullQuiz);
+  try {
+    const before = db.questions.length;
+    await waitFor(() => review.status().includes('Choose the full module name'));
+    assert.equal(review.dom.window.document.querySelector('button').textContent,'Choose module');
+    assert.equal(db.questions.length,before);
+  } finally { review.dom.window.close(); }
 });
 
 await test('inference, verification and conflicting reviews retain distinct evidence', async () => {
